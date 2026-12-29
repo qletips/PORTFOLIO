@@ -6,36 +6,23 @@ import {
   applyCompletedRun,
   computeDecodeFrame,
   computeMagneticOffset,
-  computeSimulationTotals,
   computeTiltAndSpecular,
   formatLogTimestamp,
   getScenarioById,
 } from './workflowEngine';
 
-test('formatLogTimestamp outputs HH:MM:SS.mmm with zero padding', () => {
-  const sample = new Date(2026, 11, 29, 9, 4, 7, 15);
-  assert.equal(formatLogTimestamp(sample), '09:04:07.015');
+test('formatLogTimestamp outputs HH:MM:SS with zero padding', () => {
+  const sample = new Date(2026, 11, 29, 9, 4, 7);
+  assert.equal(formatLogTimestamp(sample), '09:04:07');
 });
 
-test('computeSimulationTotals handles empty and populated histories', () => {
-  assert.deepEqual(computeSimulationTotals(INITIAL_SIMULATION_STATS), {
-    averageLatencyMs: 0,
-    resilienceRate: '99.98%',
-  });
-
-  const scenario = getScenarioById('reservation');
-  const afterFirst = applyCompletedRun(INITIAL_SIMULATION_STATS, scenario, true, 320);
-  const afterSecond = applyCompletedRun(afterFirst, scenario, false, 280);
+test('applyCompletedRun increments completed demos and recovered delays', () => {
+  const afterFirst = applyCompletedRun(INITIAL_SIMULATION_STATS, true);
+  const afterSecond = applyCompletedRun(afterFirst, false);
 
   assert.equal(afterSecond.totalRuns, 2);
-  assert.equal(afterSecond.successfulRuns, 2);
-  assert.equal(afterSecond.recoveredRetries, 1);
-  assert.equal(afterSecond.minutesSaved, 16);
-
-  assert.deepEqual(computeSimulationTotals(afterSecond), {
-    averageLatencyMs: 300,
-    resilienceRate: '100.00%',
-  });
+  assert.equal(afterSecond.completedRuns, 2);
+  assert.equal(afterSecond.recoveredDelays, 1);
 });
 
 test('computeTiltAndSpecular maps corners accurately and clamps out-of-bounds cursors', () => {
@@ -62,19 +49,20 @@ test('computeMagneticOffset clamps displacement to maxOffsetPx', () => {
 });
 
 test('computeDecodeFrame preserves spaces/punctuation and finishes at exact target', () => {
-  const target = "L'automatisation invisible.";
+  const target = 'Ne perdez plus un seul client.';
   const mid = computeDecodeFrame(target, 0.5, 2);
   assert.equal(mid.length, target.length);
-  assert.equal(mid[1], "'");
+  assert.equal(mid[2], ' ');
   assert.equal(mid[target.length - 1], '.');
   assert.equal(computeDecodeFrame(target, 1, 2), target);
 });
 
-test('all workflow scenarios expose 4 sequential steps with positive time savings', () => {
+test('all client scenarios expose 4 steps and one delay-recovery check', () => {
   assert.equal(WORKFLOW_SCENARIOS.length, 3);
-  for (const scenario of WORKFLOW_SCENARIOS) {
-    assert.equal(scenario.steps.length, 4);
-    assert.ok(scenario.minutesSavedPerRun > 0);
-    assert.ok(scenario.steps.some((step) => step.shouldSimulateRetry));
+  const scenario = getScenarioById('reservation');
+  assert.equal(scenario.headline, 'Réservations qui se confirment seules');
+  for (const item of WORKFLOW_SCENARIOS) {
+    assert.equal(item.steps.length, 4);
+    assert.ok(item.steps.some((step) => step.canSimulateDelay));
   }
 });

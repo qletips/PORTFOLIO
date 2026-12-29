@@ -1,16 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { HERO_METRICS } from '../data/portfolioData';
+import { HERO_INTRO } from '../data/portfolioData';
 import { computeDecodeFrame } from '../utils/workflowEngine';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { MagneticButton } from './MagneticButton';
 
 interface HeroSceneProps {
   ready: boolean;
+  onOpenProjects: () => void;
 }
 
-const LINE_ONE = 'L’automatisation invisible.';
-const LINE_TWO = 'Rendue tangible.';
+const LINE_ONE = 'Ne perdez plus de clients';
+const LINE_TWO = 'faute de suivi rapide.';
 
 interface Particle {
   x: number;
@@ -28,7 +29,7 @@ interface SignalPulse {
   speed: number;
 }
 
-export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
+export const HeroScene: React.FC<HeroSceneProps> = ({ ready, onOpenProjects }) => {
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -120,7 +121,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
     const drawStaticFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Lumières douces multi-plans ancrées
       const g1 = ctx.createRadialGradient(
         width * 0.34,
         height * 0.28,
@@ -214,14 +214,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
       if (!isHeroVisible || document.hidden) return;
       frame++;
 
-      // Interpolation soyeuse du pointeur (lerp)
       mouse.x += (mouse.targetX - mouse.x) * 0.06;
       mouse.y += (mouse.targetY - mouse.y) * 0.06;
 
       const parallaxX = (mouse.x - 0.5) * 2;
       const parallaxY = (mouse.y - 0.5) * 2;
 
-      // Évite les recalculs de calque GPU tant que le mouvement est nul
       if (
         Math.abs(parallaxX - lastParallaxX) > 0.002 ||
         Math.abs(parallaxY - lastParallaxY) > 0.002 ||
@@ -244,7 +242,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Halo suiveur subtil uniquement lorsque le pointeur interagit
       if (mouse.active) {
         const spotX = mouse.x * width;
         const spotY = mouse.y * height;
@@ -272,7 +269,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
         projected.push({ x: px, y: py, depth: p.depth, radius: p.radius });
       }
 
-      // Connexions cristallines avec distance au carré (sans sqrt inutile)
       for (let i = 0; i < projected.length; i++) {
         const p = projected[i];
         const linkDist = 112 + p.depth * 36;
@@ -352,7 +348,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden pt-28 pb-16 px-4 sm:px-8"
+      className="relative min-h-[96svh] flex flex-col justify-center overflow-hidden pt-28 pb-20 px-4 sm:px-8"
     >
       {/* Plans volumétriques multi-couches */}
       <div
@@ -389,19 +385,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
         className="absolute inset-0 bg-gradient-to-b from-obsidian/20 via-obsidian/35 to-obsidian z-10 pointer-events-none"
       />
 
-      {/* Contenu principal */}
       <div className="relative z-20 max-w-5xl mx-auto w-full text-center flex flex-col items-center">
         <p
-          className={`text-xs sm:text-sm font-medium tracking-wide text-zinc-300 mb-6 sm:mb-8 transition-all duration-500 ${
+          className={`text-xs sm:text-sm font-medium tracking-wide text-zinc-300 mb-6 sm:mb-7 transition-all duration-500 ${
             revealed || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
           }`}
         >
-          Ben Balona <span className="text-zinc-600 mx-2">·</span> Automatisation n8n, APIs &amp; Agents IA <span className="text-zinc-600 mx-2">·</span> 2026
+          Ben Balona <span className="text-zinc-600 mx-2">·</span> Portfolio d’automatisation &amp; parcours clients
         </p>
 
         <h1
-          aria-label="L’automatisation invisible. Rendue tangible."
-          className="text-balance text-[clamp(2.4rem,6vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] mb-6 sm:mb-8 text-offwhite"
+          aria-label="Ne perdez plus de clients faute de suivi rapide."
+          className="text-balance text-[clamp(2.35rem,5.7vw,4.9rem)] font-bold tracking-[-0.035em] leading-[1.05] mb-6 sm:mb-8 text-offwhite"
         >
           <span className="block" aria-hidden="true">{decodedLine1}</span>
           <span
@@ -413,13 +408,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
         </h1>
 
         <p
-          className={`max-w-2xl text-base sm:text-xl text-zinc-300 leading-relaxed mb-10 sm:mb-12 transition-all duration-700 delay-100 ${
+          className={`max-w-2xl text-base sm:text-xl text-zinc-200 leading-relaxed mb-10 sm:mb-12 transition-all duration-700 delay-100 ${
             revealed || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >
-          Je conçois des architectures résilientes en <strong className="font-semibold text-offwhite">n8n</strong>,{' '}
-          <strong className="font-semibold text-offwhite">Python</strong> et{' '}
-          <strong className="font-semibold text-offwhite">Agents IA</strong> pour transformer vos opérations manuelles en flux mesurables.
+          {HERO_INTRO.subtitle}
         </p>
 
         <div
@@ -428,40 +421,20 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ ready }) => {
           }`}
         >
           <MagneticButton
-            href="#projets"
+            onClick={onOpenProjects}
             strength={0.22}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-cyanlaser text-obsidian font-bold text-sm sm:text-base cta-glow hover:brightness-105 transition-colors duration-150 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-cyanlaser text-obsidian font-bold text-sm sm:text-base cta-glow hover:brightness-105 transition-colors duration-150 whitespace-nowrap cursor-pointer"
           >
-            <span>Explorer les systèmes</span>
+            <span>Voir mes projets</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </MagneticButton>
 
           <a
-            href="#atelier"
+            href="#contact"
             className="inline-flex items-center justify-center px-7 py-4 rounded-2xl optical-surface text-offwhite font-medium text-sm sm:text-base hover:border-cyanlaser/45 transition-colors duration-150 whitespace-nowrap"
           >
-            Tester le simulateur
+            Discuter de mon besoin
           </a>
-        </div>
-
-        {/* Rangée de preuves chiffrées pleine largeur */}
-        <div
-          className={`grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 mt-16 sm:mt-24 pt-8 border-t border-white/10 w-full max-w-3xl transition-all duration-700 delay-200 ${
-            revealed || reducedMotion ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-        >
-          {HERO_METRICS.map((metric, index) => (
-            <div key={metric.label} className="text-center">
-              <div
-                className={`font-mono text-2xl sm:text-3xl font-semibold tabular-nums ${
-                  index === 0 ? 'text-cyanlaser' : 'text-offwhite'
-                }`}
-              >
-                {metric.value}
-              </div>
-              <div className="text-xs sm:text-sm text-zinc-400 mt-1.5">{metric.label}</div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
