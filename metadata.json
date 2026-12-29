@@ -1,0 +1,6 @@
+{
+  "name": "Ben Balona — Ingénieur Automatisation & Systèmes IA",
+  "description": "Portfolio interactif d'architectures d'automatisation n8n, APIs Python et Agents IA par Ben Balona.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

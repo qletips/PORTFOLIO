@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ben Balona — Ingénieur Automatisation & Systèmes IA</title>
+
+  <!-- Google Fonts: Inter Tight & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter Tight"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050507',
+            titanium: '#111114',
+            surface: '#16161A',
+            offwhite: '#F5F5F7',
+            cyanlaser: '#00F0FF',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #050507;
+      --surface-titanium: #111114;
+      --surface-elevated: #16161A;
+      --text-primary: #F5F5F7;
+      --accent-cyan: #00F0FF;
+      --border-optical: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Inter Tight', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Bordures optiques Glassmorphism */
+    .optical-card {
+      background: linear-gradient(145deg, rgba(22, 22, 26, 0.85), rgba(11, 11, 14, 0.92));
+      border: 1px solid var(--border-optical);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .optical-card:hover {
+      border-color: rgba(0, 240, 255, 0.28);
+      box-shadow: 0 20px 60px -20px rgba(0, 240, 255, 0.14);
+    }
+
+    /* Preloader laser */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: var(--bg-obsidian);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+    }
+
+    #laser-line {
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00F0FF, #FFFFFF, #00F0FF, transparent);
+      box-shadow: 0 0 24px #00F0FF, 0 0 60px rgba(0, 240, 255, 0.6);
+      border-radius: 999px;
+    }
+
+    /* Glow cyan subtil */
+    .cyan-glow {
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.35), inset 0 0 12px rgba(0, 240, 255, 0.15);
+    }
+
+    .cyan-text-glow {
+      text-shadow: 0 0 30px rgba(0, 240, 255, 0.45);
+    }
+
+    /* Indicateur de statut pulsant */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    .status-dot {
+      animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Effet de lueur sur les nœuds actifs du Playground */
+    .node-active {
+      border-color: #00F0FF !important;
+      background: linear-gradient(145deg, rgba(0, 240, 255, 0.12), rgba(17, 17, 20, 0.95)) !important;
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.08) !important;
+    }
+
+    .node-done {
+      border-color: rgba(0, 240, 255, 0.45) !important;
+    }
+
+    /* 3D tilt perspective */
+    .tilt-wrapper {
+      perspective: 1200px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+    }
+
+    /* Animation SVG flux */
+    .flow-dash {
+      stroke-dasharray: 12 18;
+      animation: dashMove 2.2s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -60; }
+    }
+
+    /* Respect prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .flow-dash,
+      .status-dot {
+        animation: none !important;
+      }
+      * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Scrollbar épurée */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232329;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00F0FF;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-offwhite selection:bg-cyanlaser selection:text-obsidian">
+
+  <!-- =========================
+       PRELOADER LASER
+  ========================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="w-full max-w-md px-8 flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between font-mono text-[11px] tracking-widest uppercase text-zinc-400">
+        <span>BEN BALONA // SYS.INIT</span>
+        <span id="preloader-pct" class="text-cyanlaser">0%</span>
+      </div>
+      <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div id="laser-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       NAVIGATION FLOTTANTE
+  ========================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4 sm:pt-6 pointer-events-none">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-3 rounded-2xl optical-card pointer-events-auto">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-cyanlaser/10 border border-cyanlaser/40 flex items-center justify-center group-hover:bg-cyanlaser/20 transition">
+          <svg class="w-4 h-4 text-cyanlaser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="font-bold tracking-tight text-sm sm:text-base">Ben Balona</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <a href="#architecture" class="hover:text-offwhite transition">Architecture</a>
+        <a href="#projets" class="hover:text-offwhite transition">Études de cas</a>
+        <a href="#atelier" class="hover:text-offwhite transition">L'Atelier</a>
+      </div>
+
+      <a href="#contact" class="px-4 py-2 rounded-xl bg-offwhite text-obsidian font-semibold text-xs sm:text-sm hover:bg-cyanlaser transition duration-300">
+        Démarrer un projet
+      </a>
+    </nav>
+  </header>
+
+  <!-- =========================
+       SCÈNE 0 : HERO & CANVAS
+  ========================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4 sm:px-8">
+    <!-- Canvas réseau cristallin interactif -->
+    <canvas id="network-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+    <!-- Gradient de profondeur -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/30 to-obsidian z-10 pointer-events-none"></div>
+
+    <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
+      <!-- Badge statut live -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full optical-card mb-8 sm:mb-10 hero-fade">
+        <span class="w-2 h-2 rounded-full bg-cyanlaser status-dot"></span>
+        <span class="font-mono text-xs tracking-wide text-zinc-300">Systèmes opérationnels • 2026</span>
+      </div>
+
+      <!-- Titre cinétique décodé -->
+      <h1 id="hero-title" class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.03] mb-6 sm:mb-8">
+        <span class="block decode-text" data-value="L'automatisation invisible.">L'automatisation invisible.</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-offwhite via-cyanlaser to-zinc-400 decode-text" data-value="Rendue tangible.">Rendue tangible.</span>
+      </h1>
+
+      <!-- Sous-titre -->
+      <p class="max-w-2xl text-base sm:text-xl text-zinc-400 leading-relaxed mb-10 sm:mb-12 hero-fade">
+        Ingénieur en automatisation spécialisé en <span class="text-offwhite font-medium">n8n</span>, <span class="text-offwhite font-medium">APIs</span>, <span class="text-offwhite font-medium">Agents IA</span> et <span class="text-offwhite font-medium">Python</span>. Je conçois des architectures résilientes qui remplacent le travail répétitif par du ROI mesurable.
+      </p>
+
+      <!-- Bouton CTA magnétique + métrique rapide -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 hero-fade">
+        <a href="#projets" class="magnetic-btn relative inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-cyanlaser text-obsidian font-bold text-sm sm:text-base cyan-glow transition-transform duration-200">
+          <span>Explorer les systèmes</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#atelier" class="px-7 py-4 rounded-2xl optical-card text-offwhite font-medium text-sm sm:text-base hover:border-cyanlaser/50 transition">
+          Tester le simulateur live
+        </a>
+      </div>
+
+      <!-- Barre de métriques monospace -->
+      <div class="grid grid-cols-3 gap-6 sm:gap-12 mt-16 sm:mt-24 pt-8 border-t border-white/10 w-full max-w-2xl hero-fade">
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-cyanlaser">99.98%</div>
+          <div class="font-mono text-[10px] sm:text-xs text-zinc-500 uppercase tracking-widest mt-1">Fiabilité API</div>
+        </div>
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-offwhite">&lt; 120ms</div>
+          <div class="font-mono text-[10px] sm:text-xs text-zinc-500 uppercase tracking-widest mt-1">Latence moy.</div>
+        </div>
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-semibold text-offwhite">42h+</div>
+          <div class="font-mono text-[10px] sm:text-xs text-zinc-500 uppercase tracking-widest mt-1">Gagnées / mois</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SCÈNE 1 : SCROLL NARRATIF
+  ========================== -->
+  <section id="architecture" class="relative py-24 sm:py-36 px-4 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-16 sm:mb-20">
+        <span class="font-mono text-xs text-cyanlaser uppercase tracking-[0.2em]">Scène 01 // Architecture</span>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-3 mb-5">
+          Du signal brut à l'action autonome.
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed">
+          Chaque flux que je bâtis suit une chorégraphie déterministe : détection instantanée, validation stricte, intelligence contextuelle et exécution sans erreur.
+        </p>
+      </div>
+
+      <!-- Pipeline connecté SVG + Cartes -->
+      <div class="relative">
+        <!-- Connecteur SVG Desktop -->
+        <svg class="hidden lg:block absolute top-1/2 left-0 w-full h-16 -translate-y-1/2 pointer-events-none z-0" viewBox="0 0 1200 64" fill="none">
+          <path d="M120 32 L1080 32" stroke="rgba(255,255,255,0.1)" stroke-width="2" />
+          <path id="scroll-pipe-path" d="M120 32 L1080 32" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" style="filter: drop-shadow(0 0 8px #00F0FF);" />
+        </svg>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+          <!-- Étape 1 -->
+          <div class="pipeline-step optical-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-cyanlaser/10 text-cyanlaser border border-cyanlaser/30">01 // TRIGGER</span>
+              <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">Webhook</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Réception sécurisée d'événements en temps réel depuis vos formulaires, Stripe ou réservations.</p>
+            </div>
+            <div class="font-mono text-[11px] text-zinc-500 mt-5 pt-4 border-t border-white/5">POST /v1/events • HMAC</div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="pipeline-step optical-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300 border border-white/10">02 // PROCESS</span>
+              <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">API & Python</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Nettoyage des données, déduplication, enrichissement et gestion automatique des erreurs.</p>
+            </div>
+            <div class="font-mono text-[11px] text-zinc-500 mt-5 pt-4 border-t border-white/5">n8n • FastAPI • Retry</div>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="pipeline-step optical-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300 border border-white/10">03 // AGENT IA</span>
+              <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">LLM Contextuel</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Classification intelligente, rédaction sur mesure et routage décisionnel piloté par IA.</p>
+            </div>
+            <div class="font-mono text-[11px] text-zinc-500 mt-5 pt-4 border-t border-white/5">OpenAI • JSON Schema</div>
+          </div>
+
+          <!-- Étape 4 -->
+          <div class="pipeline-step optical-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[220px]">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300 border border-white/10">04 // OUTPUT</span>
+              <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-2">CRM & Email</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Synchronisation instantanée de vos outils, confirmations clients et alertes d'équipe.</p>
+            </div>
+            <div class="font-mono text-[11px] text-zinc-500 mt-5 pt-4 border-t border-white/5">200 OK • &lt; 10s total</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SCÈNE 2 : ÉTUDES DE CAS (BENTO 3D TILT)
+  ========================== -->
+  <section id="projets" class="relative py-24 sm:py-36 px-4 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="font-mono text-xs text-cyanlaser uppercase tracking-[0.2em]">Scène 02 // Études de cas</span>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-3">
+            Systèmes déployés en production.
+          </h2>
+        </div>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-md">
+          Survolez une carte pour activer la perspective optique. Cliquez sur <span class="text-offwhite">Voir l'architecture</span> pour inspecter le câblage technique.
+        </p>
+      </div>
+
+      <!-- Grille Bento -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Projet 1 -->
+        <div class="tilt-wrapper">
+          <article class="tilt-card optical-card rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-[11px] text-cyanlaser uppercase tracking-widest">Hospitalité</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanlaser/10 text-cyanlaser border border-cyanlaser/20">100% Fiable</span>
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight mb-3">Système de Réservation Automatisé</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                Conception pour <strong class="text-offwhite">Le Comptoir d'Amélie</strong> : orchestration n8n reliée aux formulaires web avec confirmations instantanées et gestion zéro conflit.
+              </p>
+
+              <!-- Métriques ROI -->
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-offwhite">&lt; 10s</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">Latence</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-cyanlaser">0%</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">Double saisie</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">n8n</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Webhooks</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Netlify</span>
+              </div>
+              <button onclick="openArchModal('amelie')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-cyanlaser hover:text-obsidian border border-white/10 font-semibold text-sm transition duration-300">
+                Voir l'architecture →
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Projet 2 -->
+        <div class="tilt-wrapper">
+          <article class="tilt-card optical-card rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-[11px] text-cyanlaser uppercase tracking-widest">FinTech / E-commerce</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanlaser/10 text-cyanlaser border border-cyanlaser/20">Temps réel</span>
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight mb-3">Checkout & Paiements Mobile Money</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                Flux e-commerce résilient avec résolution automatique des redirections, validation par webhooks temps réel et réconciliation comptable instantanée.
+              </p>
+
+              <!-- Métriques ROI -->
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-cyanlaser">0 erreur</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">De saisie</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-offwhite">24/7</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">Auto-retry</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Webhooks</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Python</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Railway</span>
+              </div>
+              <button onclick="openArchModal('momo')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-cyanlaser hover:text-obsidian border border-white/10 font-semibold text-sm transition duration-300">
+                Voir l'architecture →
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Projet 3 -->
+        <div class="tilt-wrapper">
+          <article class="tilt-card optical-card rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-[11px] text-cyanlaser uppercase tracking-widest">Intelligence Artificielle</span>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyanlaser/10 text-cyanlaser border border-cyanlaser/20">-42h / mois</span>
+              </div>
+              <h3 class="text-2xl font-bold tracking-tight mb-3">Agent IA & Orchestration API</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed mb-6">
+                Pipeline autonome de qualification des leads, enrichissement multi-sources et dispatch intelligent de notifications vers les équipes commerciales.
+              </p>
+
+              <!-- Métriques ROI -->
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-cyanlaser">-42h</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">Par mois</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/80 border border-white/5 p-3">
+                  <div class="font-mono text-lg font-semibold text-offwhite">3.4x</div>
+                  <div class="font-mono text-[10px] text-zinc-500 uppercase">Vitesse réponse</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">OpenAI API</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">n8n</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Python</span>
+              </div>
+              <button onclick="openArchModal('agent')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-cyanlaser hover:text-obsidian border border-white/10 font-semibold text-sm transition duration-300">
+                Voir l'architecture →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SCÈNE 3 : L'ATELIER (INTERACTIVE PLAYGROUND)
+  ========================== -->
+  <section id="atelier" class="relative py-24 sm:py-36 px-4 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs text-cyanlaser uppercase tracking-[0.2em]">Scène 03 // L'Atelier Interactif</span>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-3">
+            Exécutez un workflow en direct.
+          </h2>
+        </div>
+
+        <button id="run-demo-btn" onclick="triggerWorkflowDemo()" class="magnetic-btn inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-cyanlaser text-obsidian font-bold text-sm sm:text-base cyan-glow hover:brightness-110 transition cursor-pointer">
+          <svg id="btn-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span id="btn-label">Déclencher une démo</span>
+        </button>
+      </div>
+
+      <!-- Interface simulateur -->
+      <div class="optical-card rounded-3xl p-6 sm:p-10">
+        <!-- 4 Nœuds séquentiels -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div id="sim-node-1" class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 transition-all duration-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] text-zinc-500">NŒUD 01</span>
+              <span id="sim-badge-1" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition-all"></span>
+            </div>
+            <div class="font-bold text-base mb-1">Webhook Reçu</div>
+            <div id="sim-status-1" class="font-mono text-xs text-zinc-500">En attente...</div>
+          </div>
+
+          <div id="sim-node-2" class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 transition-all duration-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] text-zinc-500">NŒUD 02</span>
+              <span id="sim-badge-2" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition-all"></span>
+            </div>
+            <div class="font-bold text-base mb-1">Validation Python</div>
+            <div id="sim-status-2" class="font-mono text-xs text-zinc-500">En attente...</div>
+          </div>
+
+          <div id="sim-node-3" class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 transition-all duration-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] text-zinc-500">NŒUD 03</span>
+              <span id="sim-badge-3" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition-all"></span>
+            </div>
+            <div class="font-bold text-base mb-1">Analyse Agent IA</div>
+            <div id="sim-status-3" class="font-mono text-xs text-zinc-500">En attente...</div>
+          </div>
+
+          <div id="sim-node-4" class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 transition-all duration-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] text-zinc-500">NŒUD 04</span>
+              <span id="sim-badge-4" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition-all"></span>
+            </div>
+            <div class="font-bold text-base mb-1">Confirmation Envoyée</div>
+            <div id="sim-status-4" class="font-mono text-xs text-zinc-500">En attente...</div>
+          </div>
+        </div>
+
+        <!-- Console de logs & Compteurs -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-2xl bg-[#070709] border border-white/10 p-5 font-mono text-xs leading-relaxed h-48 overflow-y-auto" id="sim-console">
+            <div class="text-zinc-500">// Terminal d'exécution prêt. Cliquez sur « Déclencher une démo » pour simuler un flux en temps réel.</div>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] text-zinc-500 uppercase tracking-widest mb-1">Exécutions réussies</div>
+              <div id="exec-counter" class="font-mono text-3xl font-bold text-cyanlaser">0</div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-white/10">
+              <div class="font-mono text-[11px] text-zinc-500 uppercase tracking-widest mb-1">Temps humain économisé</div>
+              <div id="time-saved-counter" class="font-mono text-2xl font-bold text-offwhite">0 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SCÈNE 4 : FOOTER & CONVERSION
+  ========================== -->
+  <footer id="contact" class="relative py-24 sm:py-32 px-4 sm:px-8 border-t border-white/10 bg-[#040406]">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="font-mono text-xs text-cyanlaser uppercase tracking-[0.2em]">Scène 04 // Contact</span>
+      <h2 class="text-4xl sm:text-6xl font-bold tracking-tight mt-4 mb-6">
+        Prêt à automatiser votre croissance ?
+      </h2>
+      <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto mb-10">
+        Discutons de vos goulots d'étranglement opérationnels. Premier audit technique offert pour identifier vos gains rapides.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="mailto:contact@benbalona.dev" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-offwhite text-obsidian font-bold text-sm sm:text-base hover:bg-cyanlaser transition duration-300">
+          <span>Réserver un appel</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <button id="copy-email-btn" onclick="copyEmail()" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl optical-card text-offwhite font-mono text-sm hover:border-cyanlaser/50 transition cursor-pointer">
+          <svg class="w-4 h-4 text-cyanlaser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copy-email-text">Copier l'email</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10 font-mono text-xs text-zinc-500">
+        <div>© 2026 Ben Balona — Automation & AI Systems.</div>
+        <div class="flex items-center gap-6">
+          <a href="#hero" class="hover:text-cyanlaser transition">Haut de page</a>
+          <span class="flex items-center gap-2 text-zinc-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyanlaser"></span>
+            Tous les systèmes nominaux
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       MODALE ARCHITECTURE PROJET
+  ========================== -->
+  <div id="arch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-xl">
+    <div class="optical-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border border-cyanlaser/30">
+      <button onclick="closeArchModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-zinc-300 transition" aria-label="Fermer">
+        ✕
+      </button>
+      <div class="font-mono text-xs text-cyanlaser uppercase tracking-widest mb-2" id="modal-tag">Architecture</div>
+      <h3 class="text-2xl sm:text-3xl font-bold mb-4" id="modal-title">Titre du projet</h3>
+      <p class="text-zinc-400 text-sm sm:text-base mb-6 leading-relaxed" id="modal-desc"></p>
+
+      <div class="rounded-2xl bg-obsidian/90 border border-white/10 p-5 mb-6 font-mono text-xs space-y-2.5 text-zinc-300" id="modal-steps"></div>
+
+      <div class="flex justify-end">
+        <button onclick="closeArchModal()" class="px-6 py-2.5 rounded-xl bg-cyanlaser text-obsidian font-bold text-sm hover:brightness-110 transition">
+          Fermer l'inspecteur
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT : ANIMATIONS & INTERACTIONS
+  ========================== -->
+  <script>
+    // 1. PRELOADER LASER & DÉCODAGE CINÉTIQUE
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function runDecodeEffect(element) {
+      if (prefersReducedMotion) return;
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
+      const target = element.getAttribute('data-value');
+      let iteration = 0;
+      const interval = setInterval(() => {
+        element.innerText = target
+          .split('')
+          .map((letter, index) => {
+            if (letter === ' ') return ' ';
+            if (index < iteration) return target[index];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join('');
+        if (iteration >= target.length) {
+          clearInterval(interval);
+        }
+        iteration += 1 / 2;
+      }, 28);
+    }
+
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      const laserLine = document.getElementById('laser-line');
+      const pctText = document.getElementById('preloader-pct');
+
+      if (prefersReducedMotion) {
+        preloader.style.display = 'none';
+        return;
+      }
+
+      gsap.to(laserLine, {
+        width: '100%',
+        duration: 0.9,
+        ease: 'power3.inOut',
+        onUpdate: function () {
+          pctText.innerText = Math.round(this.progress() * 100) + '%';
+        },
+        onComplete: () => {
+          gsap.to(preloader, {
+            opacity: 0,
+            duration: 0.45,
+            ease: 'power2.out',
+            onComplete: () => {
+              preloader.style.display = 'none';
+              document.querySelectorAll('.decode-text').forEach((el) => runDecodeEffect(el));
+              gsap.from('.hero-fade', {
+                y: 22,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.12,
+                ease: 'power3.out',
+              });
+            },
+          });
+        },
+      });
+
+      initScrollAnimations();
+      initCanvasNetwork();
+    });
+
+    // 2. CANVAS 2D RÉSEAU CRISTALLIN INTERACTIF
+    function initCanvasNetwork() {
+      const canvas = document.getElementById('network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      const particles = [];
+      const particleCount = window.innerWidth < 768 ? 38 : 75;
+      const mouse = { x: null, y: null, radius: 150 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: Math.random() * 1.8 + 0.8,
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Légère interaction souris
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius) {
+              p.x -= dx * 0.008;
+              p.y -= dy * 0.008;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 240, 255, 0.5)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.14})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        if (!prefersReducedMotion) requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // 3. GSAP SCROLLTRIGGER (SCÈNE 1)
+    function initScrollAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const pipe = document.getElementById('scroll-pipe-path');
+      if (pipe) {
+        const length = pipe.getTotalLength();
+        pipe.style.strokeDasharray = length;
+        pipe.style.strokeDashoffset = length;
+
+        gsap.to(pipe, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#architecture',
+            start: 'top 65%',
+            end: 'bottom 70%',
+            scrub: 1,
+          },
+        });
+      }
+
+      gsap.from('.pipeline-step', {
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#architecture',
+          start: 'top 75%',
+        },
+      });
+    }
+
+    // 4. BOUTONS MAGNÉTIQUES
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // 5. EFFET 3D TILT SUR LES CARTES BENTO
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        if (prefersReducedMotion) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // 6. SIMULATEUR DE WORKFLOW INTERACTIF (SCÈNE 3)
+    let isRunning = false;
+    let execCount = 0;
+    let totalMinutesSaved = 0;
+
+    function addLog(msg, isHighlight = false) {
+      const consoleEl = document.getElementById('sim-console');
+      const now = new Date();
+      const time = now.toTimeString().split(' ')[0];
+      const line = document.createElement('div');
+      line.className = isHighlight ? 'text-cyanlaser' : 'text-zinc-300';
+      line.innerHTML = `<span class="text-zinc-600">[${time}]</span> ${msg}`;
+      consoleEl.appendChild(line);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    async function triggerWorkflowDemo() {
+      if (isRunning) return;
+      isRunning = true;
+
+      const btnLabel = document.getElementById('btn-label');
+      btnLabel.innerText = 'Exécution en cours...';
+
+      // Reset visuel
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`sim-node-${i}`).classList.remove('node-active', 'node-done');
+        document.getElementById(`sim-badge-${i}`).className = 'w-2.5 h-2.5 rounded-full bg-zinc-700 transition-all';
+        document.getElementById(`sim-status-${i}`).innerText = 'En attente...';
+        document.getElementById(`sim-status-${i}`).className = 'font-mono text-xs text-zinc-500';
+      }
+
+      const steps = [
+        { id: 1, delay: 550, status: '200 OK • 18ms', log: 'POST /webhook/demo reçu (payload signé HMAC).' },
+        { id: 2, delay: 650, status: 'Validé • 42ms', log: 'Script Python : schéma nettoyé & dédupliqué.' },
+        { id: 3, delay: 800, status: 'Score: 98% • 190ms', log: 'Agent IA (LLM) : intention classifiée & réponse générée.' },
+        { id: 4, delay: 550, status: 'Envoyé • 64ms', log: 'CRM synchronisé + confirmation email expédiée.', highlight: true },
+      ];
+
+      addLog('--- Démarrage du pipeline #DEMO-' + (execCount + 1) + ' ---', true);
+
+      for (const step of steps) {
+        const node = document.getElementById(`sim-node-${step.id}`);
+        const badge = document.getElementById(`sim-badge-${step.id}`);
+        const statusText = document.getElementById(`sim-status-${step.id}`);
+
+        node.classList.add('node-active');
+        badge.className = 'w-2.5 h-2.5 rounded-full bg-cyanlaser status-dot';
+        statusText.innerText = 'Traitement...';
+        statusText.className = 'font-mono text-xs text-cyanlaser';
+
+        await new Promise((r) => setTimeout(r, step.delay));
+
+        node.classList.remove('node-active');
+        node.classList.add('node-done');
+        badge.className = 'w-2.5 h-2.5 rounded-full bg-cyanlaser';
+        statusText.innerText = step.status;
+        addLog(step.log, step.highlight);
+      }
+
+      execCount++;
+      totalMinutesSaved += 12;
+      document.getElementById('exec-counter').innerText = execCount;
+      document.getElementById('time-saved-counter').innerText = totalMinutesSaved + ' min';
+
+      btnLabel.innerText = 'Relancer la démo';
+      isRunning = false;
+    }
+
+    // 7. MODALE D'ARCHITECTURE
+    const archData = {
+      amelie: {
+        tag: "Architecture // Le Comptoir d'Amélie",
+        title: "Système de Réservation Automatisé",
+        desc: "Pipeline complet conçu pour absorber les pics de réservations sans aucune intervention manuelle ni risque de double réservation.",
+        steps: [
+          "1. Trigger : Formulaire Web Netlify -> Webhook sécurisé n8n",
+          "2. Contrôle : Vérification automatique des disponibilités en base",
+          "3. Action : Email HTML de confirmation envoyé au client (< 10s)",
+          "4. Notification : Alerte instantanée envoyée à l'équipe salle",
+        ],
+      },
+      momo: {
+        tag: "Architecture // FinTech & E-commerce",
+        title: "Checkout & Paiements Mobile Money",
+        desc: "Orchestration fiable pour les transactions Mobile Money avec gestion intelligente des statuts asynchrones et des redirections.",
+        steps: [
+          "1. Trigger : Initialisation de commande & redirection sécurisée",
+          "2. Webhook : Réception du callback paiement en temps réel",
+          "3. Python : Vérification cryptographique & mise à jour de commande",
+          "4. Résilience : File d'attente auto-retry en cas de latence réseau",
+        ],
+      },
+      agent: {
+        tag: "Architecture // Agent IA & API",
+        title: "Qualification & Orchestration Multi-Canaux",
+        desc: "Remplacement de 42 heures mensuelles de tri manuel par un agent IA capable de qualifier, enrichir et router chaque prospect.",
+        steps: [
+          "1. Trigger : Réception d'un nouveau lead (Formulaire / Email)",
+          "2. Enrichissement : Collecte de contexte via API externes",
+          "3. LLM : Scoring d'intention structuré en JSON strict",
+          "4. Output : Création CRM + notification Slack/Email priorisée",
+        ],
+      },
+    };
+
+    function openArchModal(key) {
+      const data = archData[key];
+      if (!data) return;
+      document.getElementById('modal-tag').innerText = data.tag;
+      document.getElementById('modal-title').innerText = data.title;
+      document.getElementById('modal-desc').innerText = data.desc;
+      document.getElementById('modal-steps').innerHTML = data.steps
+        .map((s) => `<div class="flex items-start gap-2"><span class="text-cyanlaser">▸</span><span>${s}</span></div>`)
+        .join('');
+      const modal = document.getElementById('arch-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArchModal() {
+      const modal = document.getElementById('arch-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 8. COPIER L'EMAIL (SANS ALERT)
+    function copyEmail() {
+      const email = 'contact@benbalona.dev';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const textEl = document.getElementById('copy-email-text');
+      const original = textEl.innerText;
+      textEl.innerText = 'Copié !';
+      textEl.classList.add('text-cyanlaser');
+      setTimeout(() => {
+        textEl.innerText = original;
+        textEl.classList.remove('text-cyanlaser');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
