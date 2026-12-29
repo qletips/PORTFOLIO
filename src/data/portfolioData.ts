@@ -189,17 +189,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
     description: 'Assembler vos étapes dans un scénario lisible et fiable, avec validation humaine quand il le faut.',
     items: [
       { name: 'n8n', purpose: 'Scénarios visuels, alertes et suivi bout en bout' },
-      { name: 'Validation manuelle', purpose: 'Approbation en un clic avant envoi ou classement' },
       { name: 'Filets de sécurité', purpose: 'Signalement immédiat si une étape échoue' },
-    ],
-  },
-  {
-    role: 'Hébergement & Déploiement',
-    description: 'Mettre vos sites et pages en ligne proprement, prêts à être consultés sur ordinateur et mobile.',
-    items: [
-      { name: 'Netlify', purpose: 'Mise en ligne rapide de sites vitrines' },
-      { name: 'Cloudflare Workers', purpose: 'Déploiement de projets web légers et réactifs' },
-      { name: 'Suivi de mise en ligne', purpose: 'Vérification des formulaires, liens et affichages' },
     ],
   },
   {
