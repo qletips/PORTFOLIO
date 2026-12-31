@@ -96,35 +96,6 @@ export default function App() {
     };
   }, [activeTab]);
 
-  // Scrollcraft cue contract: every [data-sc-reveal] always resolves cleanly to opacity: 1
-  useEffect(() => {
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-sc-reveal]'));
-    if (items.length === 0) return;
-
-    if (
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      items.forEach((el) => el.classList.add('sc-revealed'));
-      return;
-    }
-
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('sc-revealed');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-    );
-
-    items.forEach((el) => revealObserver.observe(el));
-    return () => revealObserver.disconnect();
-  }, [activeTab]);
-
   const handleSelectTab = useCallback((tab: ActiveTab, sectionId?: HomeSectionId) => {
     setActiveTab(tab);
 
@@ -156,9 +127,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-ground text-ink">
-      {/* Subtle analog grain depth plane */}
-      <div aria-hidden="true" className="sc-grain" />
-
       <Navbar
         activeTab={activeTab}
         activeSection={activeSection}

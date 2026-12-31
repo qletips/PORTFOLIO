@@ -8,13 +8,12 @@ export const ToolsSection: React.FC = () => {
       className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 bg-ground"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14 sm:mb-16" data-sc-reveal>
-          <p className="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-accent mb-4">
+        <div className="max-w-2xl mb-14 sm:mb-16">
+          <p className="text-sm font-medium text-accent-soft mb-4">
             Outils maîtrisés
           </p>
-          <h2 className="font-display text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
-            Des outils choisis pour leur{' '}
-            <em className="italic font-normal text-accent">fiabilité</em> au quotidien.
+          <h2 className="font-display text-balance text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.08]">
+            Des outils choisis pour leur fiabilité au quotidien.
           </h2>
           <p className="sc-body text-base sm:text-lg text-ink-muted mt-5">
             Pas d’empilement technique : uniquement des briques éprouvées, regroupées par rôle pour rester compréhensibles et durables.
@@ -25,7 +24,6 @@ export const ToolsSection: React.FC = () => {
           {TOOL_GROUPS.map((group) => (
             <div
               key={group.role}
-              data-sc-reveal
               className="py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
             >
               <div className="lg:col-span-4">
@@ -42,9 +40,9 @@ export const ToolsSection: React.FC = () => {
                   {group.items.map((item) => (
                     <div
                       key={item.name}
-                      className="group py-4 sm:py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-8 transition-colors"
+                      className="group py-4 sm:py-5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-8"
                     >
-                      <dt className="text-base font-semibold text-ink group-hover:text-accent transition-colors shrink-0 sm:w-52">
+                      <dt className="text-base font-semibold text-ink group-hover:text-accent-soft transition-colors shrink-0 sm:w-52">
                         {item.name}
                       </dt>
                       <dd className="text-sm sm:text-base text-ink-muted leading-relaxed sm:text-right lg:text-left flex-1">

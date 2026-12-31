@@ -71,7 +71,7 @@ export const ArchitectureScene: React.FC = () => {
       className="relative scroll-mt-24 bg-ground"
       aria-labelledby="methode-heading"
     >
-      {/* Desktop engineered peak: true pinned split stage driven by --sc-p */}
+      {/* Desktop pinned split stage driven by --sc-p */}
       <div
         ref={trackRef}
         className="hidden lg:block relative min-h-[260vh]"
@@ -79,22 +79,20 @@ export const ArchitectureScene: React.FC = () => {
       >
         <div className="sticky top-0 h-screen flex items-center px-8">
           <div className="max-w-6xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
-            {/* Left pinned editorial anchor */}
             <div className="col-span-5 pr-4">
-              <p className="text-xs font-medium tracking-[0.08em] uppercase text-accent mb-5">
+              <p className="text-sm font-medium text-accent-soft mb-4">
                 Comment je travaille
               </p>
               <h2
                 id="methode-heading"
-                className="font-display text-5xl xl:text-[3.4rem] font-semibold tracking-[-0.03em] leading-[1.06] text-ink text-balance"
+                className="font-display text-5xl xl:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-ink text-balance"
               >
-                Quatre temps, sans <em className="italic font-normal text-accent">zone grise</em>.
+                Quatre temps, sans zone grise.
               </h2>
               <p className="sc-body text-base text-ink-muted mt-6">
                 Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
               </p>
 
-              {/* Chapter index rail (clickable jump buttons) */}
               <div className="mt-10 flex flex-col gap-3">
                 {METHOD_STEPS.map((step, idx) => {
                   const isActive = idx === activeIndex;
@@ -115,18 +113,18 @@ export const ArchitectureScene: React.FC = () => {
                           behavior: 'smooth',
                         });
                       }}
-                      className={`text-left flex items-baseline gap-4 py-1 transition-colors duration-200 cursor-pointer ${
-                        isActive ? 'text-ink' : 'text-ink-muted/65 hover:text-ink-muted'
+                      className={`text-left flex items-baseline gap-4 py-1 transition-colors duration-150 cursor-pointer ${
+                        isActive ? 'text-ink' : 'text-ink-muted/70 hover:text-ink-muted'
                       }`}
                     >
                       <span
-                        className={`font-display italic text-sm w-6 shrink-0 ${
-                          isActive ? 'text-accent' : 'text-ink-muted/50'
+                        className={`text-sm font-semibold tabular-nums w-6 shrink-0 ${
+                          isActive ? 'text-accent-soft' : 'text-ink-muted/50'
                         }`}
                       >
                         {step.index}
                       </span>
-                      <span className="text-sm font-medium tracking-wide">
+                      <span className="text-sm font-medium">
                         {step.title}
                       </span>
                     </button>
@@ -135,8 +133,8 @@ export const ArchitectureScene: React.FC = () => {
               </div>
             </div>
 
-            {/* Signature Move: Vertical optical scroll-rail */}
-            <div className="col-span-1 flex justify-center h-[380px]">
+            {/* Cobalt scroll-linked progress rail */}
+            <div className="col-span-1 flex justify-center h-[360px]">
               <div
                 aria-hidden="true"
                 className="relative w-px h-full bg-ink/12 rounded-full overflow-hidden"
@@ -150,37 +148,36 @@ export const ArchitectureScene: React.FC = () => {
               </div>
             </div>
 
-            {/* Right stage: active chapter locks in monumental Fraunces focus */}
             <div className="col-span-6">
               <div
                 key={activeStep.key}
                 data-testid="method-active-stage"
                 className="sc-phrase-in py-6"
               >
-                <div className="flex items-center gap-3 text-accent mb-6">
+                <div className="flex items-center gap-3 text-accent-soft mb-5">
                   <ActiveIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span className="font-display italic text-xl">
+                  <span className="text-base font-medium">
                     Temps {activeStep.index}
                   </span>
                 </div>
 
-                <h3 className="font-display text-4xl xl:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
+                <h3 className="font-display text-4xl xl:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-ink">
                   {activeStep.title}
                 </h3>
 
-                <p className="font-display italic text-xl xl:text-2xl text-ink/90 mt-4 leading-snug">
+                <p className="text-xl xl:text-2xl font-medium text-ink/90 mt-4 leading-snug">
                   {activeStep.headline}
                 </p>
 
-                <p className="sc-body text-base xl:text-lg text-ink-muted mt-6">
+                <p className="sc-body text-base xl:text-lg text-ink-muted mt-5">
                   {activeStep.summary}
                 </p>
 
                 <div className="mt-8 pt-6 border-t border-ink/12 flex items-center justify-between gap-4">
-                  <span className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                  <span className="text-sm text-ink-muted">
                     Résultat concret
                   </span>
-                  <span className="text-sm font-semibold text-accent">
+                  <span className="text-sm font-semibold text-accent-soft">
                     {activeStep.deliverable}
                   </span>
                 </div>
@@ -190,20 +187,19 @@ export const ArchitectureScene: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile & Tablet separately art-directed editorial sequence */}
+      {/* Mobile & Tablet sequence */}
       <div className="lg:hidden py-20 sm:py-24 px-4 sm:px-8">
         <div className="max-w-2xl mx-auto">
-          <p className="text-xs font-medium tracking-[0.08em] uppercase text-accent mb-4">
+          <p className="text-sm font-medium text-accent-soft mb-3">
             Comment je travaille
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
-            Quatre temps, sans <em className="italic font-normal text-accent">zone grise</em>.
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.1] text-ink">
+            Quatre temps, sans zone grise.
           </h2>
           <p className="sc-body text-base text-ink-muted mt-4 mb-8">
             Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
           </p>
 
-          {/* Compact horizontal progress hairline */}
           <div
             aria-hidden="true"
             className="w-full h-px bg-ink/12 overflow-hidden mb-10"
@@ -219,23 +215,23 @@ export const ArchitectureScene: React.FC = () => {
             {METHOD_STEPS.map((step) => {
               const Icon = METHOD_ICONS[step.key];
               return (
-                <article key={step.key} data-sc-reveal className="py-8">
+                <article key={step.key} className="py-8">
                   <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="font-display italic text-base text-accent">
+                    <span className="text-sm font-medium text-accent-soft">
                       Temps {step.index}
                     </span>
-                    <Icon className="w-4 h-4 text-accent/80 shrink-0" aria-hidden="true" />
+                    <Icon className="w-4 h-4 text-accent-soft/80 shrink-0" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">
                     {step.title}
                   </h3>
-                  <p className="font-display italic text-base text-ink/90 mt-2">
+                  <p className="text-base font-medium text-ink/90 mt-2">
                     {step.headline}
                   </p>
                   <p className="text-sm text-ink-muted leading-relaxed mt-3">
                     {step.summary}
                   </p>
-                  <p className="text-xs font-semibold text-accent mt-4">
+                  <p className="text-xs font-semibold text-accent-soft mt-4">
                     {step.deliverable}
                   </p>
                 </article>

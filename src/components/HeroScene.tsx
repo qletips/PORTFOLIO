@@ -14,13 +14,11 @@ const ROTATING_LINES = HERO_INTRO.rotatingLines;
 export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const watermarkRef = useRef<HTMLDivElement | null>(null);
   const draftRef = useRef<HTMLDivElement | null>(null);
   const monolithRef = useRef<HTMLDivElement | null>(null);
 
   const [phraseIndex, setPhraseIndex] = useState(0);
 
-  // Rotation calme et éditoriale de la seconde ligne (Fraunces italic)
   useEffect(() => {
     if (reducedMotion || ROTATING_LINES.length < 2) return;
 
@@ -44,7 +42,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
     };
   }, [reducedMotion]);
 
-  // 4 plans de profondeur indépendants pilotés par scroll + pointeur fin (sans re-render React)
+  // Independent depth response on fine-pointer + scroll (zero React churn)
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || reducedMotion) return;
@@ -58,21 +56,17 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
       window.matchMedia('(pointer: fine)').matches;
 
     const applyTransforms = () => {
-      const p0 = computeDepthOffset(pointer.x, scrollP, 12, 46);
-      const p1 = computeDepthOffset(pointer.x, scrollP, 20, 82);
-      const p2 = computeDepthOffset(pointer.x, scrollP, -24, 118);
+      const p1 = computeDepthOffset(pointer.x, scrollP, 16, 68);
+      const p2 = computeDepthOffset(pointer.x, scrollP, -18, 96);
 
-      if (watermarkRef.current) {
-        watermarkRef.current.style.transform = `translate3d(${p0.pointerPx}px, ${p0.scrollPx}px, 0)`;
-      }
       if (draftRef.current) {
-        draftRef.current.style.transform = `translate3d(${p1.pointerPx * 0.55}px, ${p1.scrollPx * 0.7}px, 0)`;
+        draftRef.current.style.transform = `translate3d(${p1.pointerPx * 0.55}px, ${p1.scrollPx * 0.65}px, 0)`;
       }
       if (monolithRef.current) {
-        const py = pointer.y * -14;
-        const rotY = pointer.x * 4.5;
-        const rotX = pointer.y * -3.5;
-        monolithRef.current.style.transform = `perspective(1200px) translate3d(${p2.pointerPx * 0.45}px, ${p2.scrollPx * 0.52 + py}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        const py = pointer.y * -10;
+        const rotY = pointer.x * 3.5;
+        const rotX = pointer.y * -2.5;
+        monolithRef.current.style.transform = `perspective(1200px) translate3d(${p2.pointerPx * 0.35}px, ${p2.scrollPx * 0.42 + py}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       }
     };
 
@@ -145,47 +139,34 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
       id="hero"
       className="relative min-h-[96svh] flex items-center overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-8 bg-ground"
     >
-      {/* Plane 0: warm atmospheric glow & cropped serif monogram */}
+      {/* Cool atmospheric wash + quiet architectural grid */}
       <div
         aria-hidden="true"
         className="sc-hero-atmosphere absolute inset-0 z-0 pointer-events-none"
       />
-      <div
-        ref={watermarkRef}
-        aria-hidden="true"
-        className="absolute -right-10 sm:right-6 top-16 sm:top-8 z-0 pointer-events-none select-none will-change-transform"
-      >
-        <span className="font-display italic font-semibold text-[clamp(14rem,30vw,28rem)] leading-none tracking-[-0.06em] text-ink/[0.028]">
-          B
-        </span>
-      </div>
-
-      {/* Plane 1: architectural drafting axis grid */}
       <div
         ref={draftRef}
         aria-hidden="true"
         className="sc-draft-lines absolute -inset-12 z-0 pointer-events-none will-change-transform"
       />
 
-      {/* Asymmetric two-column editorial stage */}
       <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        {/* Plane 3: Foreground editorial headline & CTA */}
         <div className="lg:col-span-7 text-left">
-          <p className="text-xs sm:text-sm font-medium tracking-[0.06em] uppercase text-ink-muted mb-6 sm:mb-7">
+          <p className="text-sm font-medium text-ink-muted mb-5 sm:mb-6">
             {HERO_INTRO.eyebrow}
           </p>
 
           <h1
             aria-label={`${HERO_INTRO.headlineStart} ${ROTATING_LINES[phraseIndex]}`}
-            className="text-[clamp(2.2rem,4.25vw,3.85rem)] leading-[1.06] tracking-[-0.032em] text-ink"
+            className="text-[clamp(2.2rem,4.2vw,3.8rem)] leading-[1.08] tracking-[-0.03em] text-ink font-display font-bold"
           >
-            <span className="block font-display font-semibold lg:whitespace-nowrap">
+            <span className="block lg:whitespace-nowrap">
               {HERO_INTRO.headlineStart}
             </span>
             <span
               key={phraseIndex}
               aria-hidden="true"
-              className="block font-display italic font-medium text-accent mt-1.5 min-h-[1.12em] sc-phrase-in"
+              className="block text-accent-soft mt-1 min-h-[1.12em] sc-phrase-in"
             >
               {ROTATING_LINES[phraseIndex]}
             </span>
@@ -198,8 +179,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
           <div className="mt-9 sm:mt-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <MagneticButton
               onClick={onOpenProjects}
-              strength={0.2}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-accent text-ink-dark font-bold text-sm sm:text-base hover:brightness-105 transition-all duration-200 whitespace-nowrap cursor-pointer"
+              strength={0.18}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-accent text-ink font-semibold text-sm sm:text-base hover:brightness-110 transition-all duration-150 whitespace-nowrap cursor-pointer"
             >
               <span>Voir mes projets</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -207,7 +188,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
 
             <a
               href="#contact"
-              className="inline-flex items-center justify-center sm:justify-start py-3 text-sm sm:text-base font-medium text-ink border-b border-ink/30 hover:border-accent hover:text-accent transition-colors duration-200 whitespace-nowrap self-center sm:self-auto"
+              className="inline-flex items-center justify-center sm:justify-start py-3 text-sm sm:text-base font-medium text-ink border-b border-ink/30 hover:border-accent-soft hover:text-accent-soft transition-colors duration-150 whitespace-nowrap self-center sm:self-auto"
             >
               Discuter de mon besoin
             </a>
@@ -227,7 +208,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
           </p>
         </div>
 
-        {/* Plane 2: Independent focal slate monolith (structural diagram, zero fake data or project previews) */}
+        {/* Right focal plate: existing 4-step reliability flow */}
         <div className="lg:col-span-5 hidden sm:flex justify-center lg:justify-end">
           <div
             ref={monolithRef}
@@ -235,10 +216,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
             className="sc-plate w-full max-w-[390px] rounded-2xl p-7 will-change-transform"
           >
             <div className="flex items-center justify-between pb-5 border-b border-ink/10">
-              <span className="font-display italic text-lg text-ink">
+              <span className="font-display text-lg font-semibold text-ink">
                 Logique de fiabilité
               </span>
-              <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-accent-soft shrink-0" />
             </div>
 
             <ol className="divide-y divide-ink/[0.08] mt-1">
@@ -248,7 +229,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
                   className="py-4 flex items-baseline justify-between gap-4"
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="font-display italic text-sm text-accent tabular-nums w-4">
+                    <span className="text-sm font-semibold text-accent-soft tabular-nums w-4">
                       {idx + 1}
                     </span>
                     <span className="text-sm font-semibold text-ink">
@@ -270,10 +251,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
         </div>
       </div>
 
-      {/* Bottom hairline seam into Act II */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-ink/12 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-px bg-ink/10"
       />
     </section>
   );

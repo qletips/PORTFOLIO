@@ -98,19 +98,17 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
   return (
     <footer
       id="contact"
-      className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 border-t border-ink/10 bg-[#0A0C10]"
+      className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 border-t border-ink/10 bg-[#0D131B]"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
-          {/* Coordonnées directes : WhatsApp + Email */}
           <div className="lg:col-span-5">
-            <p className="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-accent mb-4">
+            <p className="text-sm font-medium text-accent-soft mb-4">
               Contact
             </p>
 
-            <h2 className="font-display text-balance text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink leading-[1.06]">
-              Parlons de votre prochain{' '}
-              <em className="italic font-normal text-accent">projet</em>.
+            <h2 className="font-display text-balance text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.08]">
+              Parlons de votre prochain projet.
             </h2>
 
             <p className="sc-body text-ink-muted text-base sm:text-lg mt-6">
@@ -120,8 +118,8 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
             <div className="mt-9 flex flex-col items-stretch sm:items-start gap-3.5">
               <MagneticButton
                 href={directWhatsAppHref}
-                strength={0.2}
-                className="inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-whatsapp text-ink font-bold text-sm sm:text-base hover:brightness-105 transition-all duration-200 whitespace-nowrap"
+                strength={0.18}
+                className="inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-whatsapp text-ink font-semibold text-sm sm:text-base hover:brightness-110 transition-all duration-150 whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp · {WHATSAPP_DISPLAY}</span>
@@ -129,7 +127,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
 
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-ink text-ground font-bold text-sm sm:text-base hover:bg-accent hover:text-ink-dark transition-colors duration-200 whitespace-nowrap"
+                className="inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-ink text-ground font-semibold text-sm sm:text-base hover:bg-accent hover:text-ink transition-colors duration-150 whitespace-nowrap"
               >
                 <span>M’écrire par email</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -140,16 +138,16 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                 onClick={handleCopyEmail}
                 data-testid="copy-email-btn"
                 aria-label={`Copier l'adresse email ${CONTACT_EMAIL}`}
-                className={`inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-medium tabular-nums transition-all duration-200 active:scale-[0.98] cursor-pointer whitespace-nowrap min-h-[50px] ${
+                className={`inline-flex w-full sm:w-[292px] items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-medium tabular-nums transition-all duration-150 active:scale-[0.98] cursor-pointer whitespace-nowrap min-h-[50px] ${
                   copied
                     ? 'bg-whatsapp/15 border border-whatsapp/50 text-ink'
-                    : 'sc-plate text-ink hover:border-accent/45'
+                    : 'sc-plate text-ink hover:border-accent-soft/45'
                 }`}
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-whatsapp check-pop shrink-0" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-emerald-400 check-pop shrink-0" aria-hidden="true" />
                 ) : (
-                  <Copy className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                  <Copy className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
                 )}
                 <span aria-live="polite">
                   {copied ? 'Email copié' : CONTACT_EMAIL}
@@ -162,7 +160,6 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
             </p>
           </div>
 
-          {/* Formulaire court */}
           <div className="lg:col-span-7">
             <div className="sc-plate rounded-2xl p-6 sm:p-9">
               {submittedHref && submittedWhatsAppHref ? (
@@ -172,10 +169,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                   data-testid="contact-confirmation"
                   className="py-4"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-whatsapp/15 border border-whatsapp/40 flex items-center justify-center mb-5">
-                    <Check className="w-5 h-5 text-whatsapp check-pop" aria-hidden="true" />
+                  <div className="w-11 h-11 rounded-lg bg-whatsapp/15 border border-whatsapp/40 flex items-center justify-center mb-5">
+                    <Check className="w-5 h-5 text-emerald-400 check-pop" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                     Merci {submittedName}, votre message est prêt.
                   </h3>
                   <p className="sc-body text-sm sm:text-base text-ink-muted mt-3">
@@ -186,14 +183,14 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                       href={submittedWhatsAppHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-whatsapp text-ink text-sm font-bold hover:brightness-105 transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Envoyer sur WhatsApp</span>
                     </a>
                     <a
                       href={submittedHref}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent text-ink-dark text-sm font-bold hover:brightness-105 transition-all"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-accent text-ink text-sm font-semibold hover:brightness-110 transition-all"
                     >
                       <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Ouvrir dans ma messagerie</span>
@@ -201,7 +198,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer"
                     >
                       <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Nouveau message</span>
@@ -211,7 +208,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
-                    <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-ink">
                       Préparer votre demande en 30 secondes
                     </h3>
                     <p className="text-sm text-ink-muted mt-1.5">
@@ -234,10 +231,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                         placeholder="Votre prénom ou nom"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        className="w-full rounded-xl bg-ground/80 border border-ink/15 focus:border-accent px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors"
+                        className="w-full rounded-lg bg-ground/80 border border-ink/15 focus:border-accent-soft px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors"
                       />
                       {errors.name && (
-                        <p id="contact-name-error" className="text-xs text-accent mt-1.5">
+                        <p id="contact-name-error" className="text-xs text-accent-soft mt-1.5">
                           {errors.name}
                         </p>
                       )}
@@ -257,10 +254,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                         placeholder="vous@entreprise.fr"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        className="w-full rounded-xl bg-ground/80 border border-ink/15 focus:border-accent px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors"
+                        className="w-full rounded-lg bg-ground/80 border border-ink/15 focus:border-accent-soft px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors"
                       />
                       {errors.email && (
-                        <p id="contact-email-error" className="text-xs text-accent mt-1.5">
+                        <p id="contact-email-error" className="text-xs text-accent-soft mt-1.5">
                           {errors.email}
                         </p>
                       )}
@@ -283,7 +280,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                                 setErrors((prev) => ({ ...prev, need: undefined }));
                               }
                             }}
-                            className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-ink/[0.06] hover:bg-accent/20 text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                            className="text-xs font-medium px-2.5 py-1 rounded-md bg-ink/[0.06] hover:bg-accent/25 text-ink-muted hover:text-ink transition-colors cursor-pointer"
                           >
                             {preset.label}
                           </button>
@@ -299,10 +296,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                       placeholder="Ex. : Créer un site web clair ou automatiser le tri de mes demandes..."
                       aria-invalid={Boolean(errors.need)}
                       aria-describedby={errors.need ? 'contact-need-error' : undefined}
-                      className="w-full rounded-xl bg-ground/80 border border-ink/15 focus:border-accent px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors resize-none"
+                      className="w-full rounded-lg bg-ground/80 border border-ink/15 focus:border-accent-soft px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 outline-none transition-colors resize-none"
                     />
                     {errors.need && (
-                      <p id="contact-need-error" className="text-xs text-accent mt-1.5">
+                      <p id="contact-need-error" className="text-xs text-accent-soft mt-1.5">
                         {errors.need}
                       </p>
                     )}
@@ -311,7 +308,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ onSelectTab }) => 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent text-ink-dark font-bold text-sm hover:brightness-105 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 cursor-pointer whitespace-nowrap"
                     >
                       <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Préparer mon message</span>

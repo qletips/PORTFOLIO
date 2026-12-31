@@ -54,7 +54,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-reveal relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl sc-plate p-5 sm:p-8 border border-accent/30">
+      <div className="modal-reveal relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl sc-plate p-5 sm:p-8 border border-accent-soft/30">
         <button
           ref={closeBtnRef}
           type="button"
@@ -65,12 +65,12 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <p className="text-xs uppercase tracking-[0.08em] font-medium text-accent mb-2 pr-12">
+        <p className="text-xs font-medium text-accent-soft mb-2 pr-12">
           {project.statusLabel} · {project.kicker}
         </p>
         <h3
           id="showcase-preview-title"
-          className="font-display text-2xl sm:text-3xl font-semibold text-ink pr-12"
+          className="font-display text-2xl sm:text-3xl font-bold text-ink pr-12"
         >
           {project.title}
         </h3>
@@ -85,7 +85,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-accent hover:text-ink font-medium whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-accent-soft hover:text-ink font-medium whitespace-nowrap"
             >
               <span>Ouvrir dans un nouvel onglet</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-ink-dark text-sm font-bold hover:brightness-105 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
             >
               <span>{project.ctaLabel}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -120,16 +120,16 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-whatsapp text-ink text-sm font-semibold hover:brightness-105 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>WhatsApp ({WHATSAPP_DISPLAY})</span>
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Projet web : ${project.title}`)}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
             >
-              <Mail className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
               <span>Email</span>
             </a>
           </div>
@@ -137,7 +137,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
+            className="px-4 py-2.5 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
           >
             Fermer
           </button>

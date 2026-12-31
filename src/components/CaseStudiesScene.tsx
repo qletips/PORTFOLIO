@@ -37,7 +37,7 @@ const N8nProofCard: React.FC<ProofCardProps> = ({ proof, featured = false, onExp
           type="button"
           onClick={() => onExpand(proof)}
           aria-label={`Aperçu complet : ${proof.title}`}
-          className={`group relative block w-full rounded-xl overflow-hidden bg-[#F4F2EE] border border-ink/10 cursor-pointer text-left ${
+          className={`group relative block w-full rounded-xl overflow-hidden bg-band border border-ink/10 cursor-pointer text-left ${
             featured ? 'h-56 sm:h-72 lg:h-full lg:min-h-[280px]' : 'h-52 sm:h-56'
           }`}
         >
@@ -52,15 +52,15 @@ const N8nProofCard: React.FC<ProofCardProps> = ({ proof, featured = false, onExp
               alt={proof.imageAlt}
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover object-left-top block transition-transform duration-300 group-hover:scale-[1.03]"
+              className="w-full h-full object-cover object-left-top block transition-transform duration-200 group-hover:scale-[1.02]"
             />
           )}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ground/80 via-ground/25 to-transparent pointer-events-none"
+            className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ground/75 via-ground/20 to-transparent pointer-events-none"
           />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ground/90 text-ink text-xs font-medium backdrop-blur-sm">
-            <Maximize2 className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+            <Maximize2 className="w-3.5 h-3.5 text-accent-soft" aria-hidden="true" />
             <span>Agrandir</span>
           </span>
         </button>
@@ -72,11 +72,11 @@ const N8nProofCard: React.FC<ProofCardProps> = ({ proof, featured = false, onExp
         }`}
       >
         <div>
-          <p className="text-xs font-medium tracking-[0.06em] uppercase text-accent mb-2">
+          <p className="text-xs font-medium text-accent-soft mb-2">
             {proof.kicker}
           </p>
           <h3
-            className={`font-display text-balance font-semibold tracking-[-0.02em] text-ink leading-[1.15] ${
+            className={`font-display text-balance font-bold tracking-[-0.02em] text-ink leading-[1.15] ${
               featured ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
             }`}
           >
@@ -91,7 +91,7 @@ const N8nProofCard: React.FC<ProofCardProps> = ({ proof, featured = false, onExp
           <button
             type="button"
             onClick={() => onExpand(proof)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink/[0.08] hover:bg-accent hover:text-ink-dark text-ink text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-accent text-ink text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Aperçu complet</span>
@@ -118,18 +118,18 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
       <div>
         <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-ink/10">
           <div className="flex items-center gap-3 min-w-0">
-            <Globe className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+            <Globe className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
             <span className="text-xs text-ink-muted truncate">{hostLabel}</span>
           </div>
-          <span className="text-xs font-medium text-whatsapp shrink-0">
+          <span className="text-xs font-medium text-emerald-400 shrink-0">
             {project.statusLabel}
           </span>
         </div>
 
-        <p className="text-xs font-medium tracking-[0.06em] uppercase text-accent mb-2">
+        <p className="text-xs font-medium text-accent-soft mb-2">
           {project.kicker}
         </p>
-        <h3 className="font-display text-balance text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink leading-[1.15]">
+        <h3 className="font-display text-balance text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink leading-[1.15]">
           {project.title}
         </h3>
         <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
@@ -141,9 +141,9 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
         <button
           type="button"
           onClick={() => onPreview(project)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink/[0.08] hover:bg-ink/[0.15] text-ink font-semibold text-sm transition-colors duration-200 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-ink/[0.16] text-ink font-semibold text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
         >
-          <Eye className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+          <Eye className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
           <span>Aperçu complet</span>
         </button>
 
@@ -151,7 +151,7 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent text-ink-dark font-bold text-sm hover:brightness-105 transition-all duration-200 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap"
         >
           <span>{project.ctaLabel}</span>
           <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -192,7 +192,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink-muted hover:text-accent transition-colors mb-8 cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink-muted hover:text-accent-soft transition-colors mb-8 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Retour à l’accueil</span>
@@ -200,11 +200,11 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-accent mb-3">
+            <p className="text-sm font-medium text-accent-soft mb-3">
               Onglet Projets
             </p>
-            <h1 className="font-display text-balance text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-ink leading-[1.05]">
-              Scénarios n8n &amp; <em className="italic font-normal text-accent">sites web</em> réalisés.
+            <h1 className="font-display text-balance text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-ink leading-[1.08]">
+              Scénarios n8n &amp; sites web réalisés.
             </h1>
           </div>
           <p className="text-sm sm:text-base text-ink-muted max-w-sm leading-relaxed">
@@ -212,7 +212,6 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
           </p>
         </div>
 
-        {/* Underline editorial filters (zero pill clutter) */}
         <div
           role="group"
           aria-label="Filtrer les projets"
@@ -226,9 +225,9 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setProjectFilter(opt.id)}
-                className={`relative inline-flex items-baseline gap-2 pb-3.5 text-sm font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap border-b-2 -mb-px ${
+                className={`relative inline-flex items-baseline gap-2 pb-3.5 text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap border-b-2 -mb-px ${
                   isActive
-                    ? 'text-ink border-accent'
+                    ? 'text-ink border-accent-soft'
                     : 'text-ink-muted border-transparent hover:text-ink'
                 }`}
               >
@@ -241,10 +240,9 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
           })}
         </div>
 
-        {/* 3 captures réelles n8n (grille asymétrique éditoriale) */}
         {showN8n && (
           <div data-testid="projects-section-n8n">
-            <p className="text-xs uppercase tracking-[0.08em] text-ink-muted mb-6">
+            <p className="text-sm font-medium text-ink-muted mb-6">
               Automatisations réalisées sur n8n
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
@@ -260,13 +258,12 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
           </div>
         )}
 
-        {/* Sites web réalisés : Terroir & Braise + Status */}
         {showWeb && (
           <div
             data-testid="projects-section-web"
             className={showN8n ? 'mt-16 pt-12 border-t border-ink/12' : ''}
           >
-            <p className="text-xs uppercase tracking-[0.08em] text-ink-muted mb-6">
+            <p className="text-sm font-medium text-ink-muted mb-6">
               Sites web en ligne
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
@@ -281,16 +278,15 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
           </div>
         )}
 
-        {/* CTA diagnostic direct */}
         <div
           data-testid="projects-cta-strip"
           className="mt-16 pt-10 border-t border-ink/12 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
         >
           <div className="max-w-lg">
-            <p className="text-xs uppercase tracking-[0.08em] text-accent mb-2">
+            <p className="text-sm font-medium text-accent-soft mb-2">
               Un besoin similaire ?
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink">
               Décrivez-moi votre tâche répétitive ou votre idée de site.
             </h2>
             <p className="text-sm text-ink-muted mt-2 leading-relaxed">
@@ -301,7 +297,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
             href={similarProjectHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-accent text-ink-dark font-bold text-sm hover:brightness-105 transition-all duration-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap shrink-0"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Écrire sur WhatsApp</span>
