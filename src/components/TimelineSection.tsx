@@ -1,71 +1,64 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { TIMELINE_ENTRIES } from '../data/portfolioData';
 
-export const TimelineSection: React.FC = () => {
+interface TimelineSectionProps {
+  onOpenProjects: () => void;
+}
+
+export const TimelineSection: React.FC<TimelineSectionProps> = ({ onOpenProjects }) => {
   return (
     <section
       id="parcours"
-      className="relative scroll-mt-20 py-24 sm:py-32 px-4 sm:px-8 border-t border-white/[0.06]"
+      className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 border-t border-ink/[0.08] bg-[#0F1217]"
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="max-w-2xl mb-14 sm:mb-16">
-          <p className="text-xs sm:text-sm font-medium text-cyanlaser tracking-wide mb-3">
-            Parcours &amp; formation
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="lg:col-span-5" data-sc-reveal>
+          <p className="text-xs sm:text-sm font-medium tracking-[0.08em] uppercase text-accent mb-4">
+            Parcours
           </p>
-          <h2 className="text-balance text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-offwhite leading-[1.08]">
-            Une progression ancrée dans la pratique.
+          <h2 className="font-display text-balance text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-ink leading-[1.08]">
+            Une progression ancrée dans la{' '}
+            <em className="italic font-normal text-accent">pratique</em>.
           </h2>
-          <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mt-5">
-            Projets auto-édités, accompagnements terrain et formations validées réunis dans une frise claire.
+          <p className="sc-body text-base text-ink-muted mt-5">
+            Des réalisations concrètes en automatisation métier et déploiement web.
           </p>
         </div>
 
-        <ol className="relative border-l border-white/[0.12] ml-2 sm:ml-4 space-y-10 sm:space-y-12">
-          {TIMELINE_ENTRIES.map((entry) => {
-            const isCurrent = entry.period === 'En cours';
-            return (
-              <li key={`${entry.period}-${entry.category}`} className="relative pl-7 sm:pl-10">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[5px] top-2 w-[9px] h-[9px] rounded-full ${
-                    isCurrent
-                      ? 'bg-cyanlaser ring-4 ring-cyanlaser/15'
-                      : 'bg-zinc-600 ring-4 ring-obsidian'
-                  }`}
-                />
+        <div className="lg:col-span-7" data-sc-reveal>
+          {TIMELINE_ENTRIES.map((entry) => (
+            <article
+              key={`${entry.period}-${entry.category}`}
+              className="border-t border-ink/15 pt-8"
+            >
+              <div className="flex flex-wrap items-baseline gap-2.5 text-xs tracking-[0.06em] uppercase mb-4">
+                <span className="text-accent font-semibold">{entry.period}</span>
+                <span className="text-ink/25" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-ink-muted font-medium">{entry.category}</span>
+              </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 mb-2">
-                  <span
-                    className={`font-mono text-xs tracking-wide ${
-                      isCurrent ? 'text-cyanlaser' : 'text-zinc-400'
-                    }`}
-                  >
-                    {entry.period}
-                  </span>
-                  <span className="hidden sm:inline text-zinc-600" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="text-xs font-medium text-zinc-300">
-                    {entry.category}
-                  </span>
-                </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink leading-snug">
+                {entry.title}
+              </h3>
 
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-offwhite">
-                  {entry.title}
-                </h3>
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed mt-3 max-w-2xl">
-                  {entry.detail}
-                </p>
+              <p className="sc-body text-base text-ink-muted mt-4">
+                {entry.detail}
+              </p>
 
-                {entry.statusNote && (
-                  <p className="text-xs text-zinc-400 italic mt-3 border-l-2 border-white/15 pl-3">
-                    {entry.statusNote}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+              <button
+                type="button"
+                onClick={onOpenProjects}
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ink border-b border-accent/60 hover:text-accent hover:border-accent pb-1 transition-colors cursor-pointer"
+              >
+                <span>Découvrir les réalisations</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

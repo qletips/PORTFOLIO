@@ -26,6 +26,7 @@ export interface MethodStep {
   index: string;
   key: 'audit' | 'scenario' | 'security' | 'handover';
   title: string;
+  headline: string;
   summary: string;
   deliverable: string;
 }
@@ -49,9 +50,72 @@ export const WHATSAPP_NUMBER = '2290159322110';
 export const WHATSAPP_DISPLAY = '+229 0159322110';
 
 export const HERO_INTRO = {
+  eyebrow: 'Ben Balona · Automatisation n8n & sites web',
+  headlineStart: 'Ne perdez plus de clients',
+  rotatingLines: [
+    'faute de suivi rapide.',
+    'par manque de réponse.',
+    'sur des tâches manuelles.',
+    'à cause d’un tri lent.',
+    'faute d’outils connectés.',
+  ],
   subtitle:
     'Je conçois des scénarios fiables sur n8n et des sites web clairs pour répondre vite, trier vos demandes et garder le contrôle.',
+  capabilities: [
+    'Scénarios n8n avec filet de sécurité',
+    'Sites web clairs & rapides',
+    'Diagnostic direct sur WhatsApp',
+  ],
+  monolithFlow: [
+    { label: 'Entrée', detail: 'Formulaire ou message client' },
+    { label: 'Tri', detail: 'Lecture et priorité automatique' },
+    { label: 'Action', detail: 'Alerte utile & suivi préparé' },
+    { label: 'Garde-fou', detail: 'Aucun contact perdu en silence' },
+  ],
 };
+
+export interface GuaranteeItem {
+  title: string;
+  description: string;
+}
+
+export const GUARANTEES: GuaranteeItem[] = [
+  {
+    title: 'Comptes 100 % à vous',
+    description:
+      'Tout est livré directement dans vos propres outils et comptes : aucune dépendance cachée ni boîte noire.',
+  },
+  {
+    title: 'Filet de sécurité intégré',
+    description:
+      'Chaque scénario n8n prévoit une alerte en cas d’imprévu (Telegram ou email) pour qu’aucune demande ne se perde en silence.',
+  },
+  {
+    title: 'Passation simple et claire',
+    description:
+      'Vous repartez avec une vue lisible de votre parcours et une explication concrète pour garder la main sur les validations importantes.',
+  },
+];
+
+export interface QuickNeedPreset {
+  label: string;
+  prompt: string;
+}
+
+export const QUICK_NEED_PRESETS: QuickNeedPreset[] = [
+  {
+    label: 'Trier mes demandes',
+    prompt: 'Je veux trier automatiquement mes demandes entrantes et être alerté dès qu’un prospect prioritaire écrit.',
+  },
+  {
+    label: 'Automatiser un suivi',
+    prompt: 'Je veux automatiser le suivi après un formulaire ou un appel sans oublier de relancer.',
+  },
+  {
+    label: 'Créer un site web',
+    prompt: 'Je veux un site web clair, rapide et prêt pour mobile pour présenter mon activité.',
+  },
+];
 
 /**
  * RAPPEL DE FLOUTAGE (confidentialité) :
@@ -123,7 +187,7 @@ export const LIVE_SHOWCASES: LiveShowcase[] = [
   {
     id: 'terroir',
     kicker: 'Vitrine restaurant · Netlify',
-    title: 'Terroir & Braise — Cuisine au feu de bois',
+    title: 'Terroir & Braise : Cuisine au feu de bois',
     statusLabel: 'En ligne',
     previewSummary:
       'Site vitrine chaleureux et direct conçu pour guider les convives vers la réservation.',
@@ -136,7 +200,7 @@ export const LIVE_SHOWCASES: LiveShowcase[] = [
   {
     id: 'status',
     kicker: 'Application d’apprentissage · Cloudflare Workers',
-    title: 'Status — Anglais de la statistique & planification',
+    title: 'Status : Anglais de la statistique & planification',
     statusLabel: 'En ligne',
     previewSummary:
       'Application interactive pour apprendre l’anglais de la statistique et de la planification, quelques minutes par jour.',
@@ -150,35 +214,39 @@ export const LIVE_SHOWCASES: LiveShowcase[] = [
 
 export const METHOD_STEPS: MethodStep[] = [
   {
-    index: '01',
+    index: 'I',
     key: 'audit',
     title: 'Audit',
+    headline: 'Identifier où le temps et les demandes se perdent.',
     summary:
-      'On passe en revue vos demandes entrantes, vos tâches répétitives et vos points de perte pour cibler l’essentiel.',
+      'On passe en revue vos demandes entrantes, vos tâches répétitives et vos points de friction pour cibler ce qui apporte un soulagement immédiat.',
     deliverable: 'Priorités claires avant de démarrer',
   },
   {
-    index: '02',
+    index: 'II',
     key: 'scenario',
     title: 'Scénario',
+    headline: 'Dessiner un parcours simple, lisible et validé avec vous.',
     summary:
-      'Je conçois un parcours simple, lisible et validé avec vous : chaque étape répond à un besoin métier concret.',
+      'Chaque étape répond à un besoin métier concret, sans détour inutile ni jargon technique. Vous validez la logique avant toute mise en place.',
     deliverable: 'Parcours validé ensemble',
   },
   {
-    index: '03',
+    index: 'III',
     key: 'security',
     title: 'Sécurisation',
+    headline: 'Prévoir l’imprévu avant le premier client réel.',
     summary:
-      'Chaque scénario est testé face aux imprévus avec des garde-fous et des alertes pour qu’aucun contact ne passe à la trappe.',
+      'Chaque scénario est éprouvé avec des garde-fous et une alerte immédiate en cas de blocage afin qu’aucun contact ne passe à la trappe.',
     deliverable: 'Filet de sécurité actif',
   },
   {
-    index: '04',
+    index: 'IV',
     key: 'handover',
     title: 'Passation',
+    headline: 'Reprendre la main sans dépendance inutile.',
     summary:
-      'Je vous explique le fonctionnement en clair et vous laisse la main sur les validations importantes sans dépendance inutile.',
+      'Je vous explique le fonctionnement en clair et vous laisse le contrôle sur les validations importantes directement dans vos propres comptes.',
     deliverable: 'Reprise en main sereine',
   },
 ];
@@ -211,21 +279,5 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     title: 'Conception de scénarios métiers sur n8n & vitrines web',
     detail:
       'Création de démonstrations orientées vente et contenu et déploiement de sites web comme Terroir & Braise et Status (accessibles dans l’onglet Projets).',
-  },
-  {
-    period: 'À préciser',
-    category: 'Expériences',
-    title: 'Accompagnement de clients et équipes',
-    detail:
-      'Missions réalisées en automatisation de suivi client, pages de réservation et organisation d’outils du quotidien.',
-    statusNote: 'Dates et secteurs clients à compléter avant publication finale.',
-  },
-  {
-    period: 'À renseigner',
-    category: 'Formations & certifications',
-    title: 'Parcours académique et certifications',
-    detail:
-      'Espace dédié à vos diplômes, formations spécialisées et certifications validées (organisme, intitulé, année).',
-    statusNote: 'À compléter avec vos références officielles.',
   },
 ];

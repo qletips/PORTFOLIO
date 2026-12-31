@@ -1,11 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ClipboardCheck, Compass, Handshake, ShieldCheck } from 'lucide-react';
 import { METHOD_STEPS, type MethodStep } from '../data/portfolioData';
+import { computeActiveChapter, computeSectionScrollProgress } from '../utils/scrollCraft';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const METHOD_ICONS: Record<MethodStep['key'], React.FC<{ className?: string }>> = {
   audit: ClipboardCheck,
@@ -16,211 +13,231 @@ const METHOD_ICONS: Record<MethodStep['key'], React.FC<{ className?: string }>> 
 
 export const ArchitectureScene: React.FC = () => {
   const reducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const tracePathRef = useRef<SVGPathElement | null>(null);
-  const traceGlowRef = useRef<SVGPathElement | null>(null);
-  const headDotRef = useRef<SVGCircleElement | null>(null);
-
-  const [scrollRatio, setScrollRatio] = useState(reducedMotion ? 1 : 0);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const railFillRef = useRef<HTMLDivElement | null>(null);
+  const mobileBarRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const pathEl = tracePathRef.current;
-    const glowEl = traceGlowRef.current;
-    const headEl = headDotRef.current;
-    if (!section || !pathEl || !glowEl || !headEl) return;
-
-    const totalLength = pathEl.getTotalLength();
+    const track = trackRef.current;
+    if (!track) return;
 
     if (reducedMotion) {
-      pathEl.style.strokeDasharray = `${totalLength}`;
-      pathEl.style.strokeDashoffset = '0';
-      glowEl.style.strokeDasharray = `${totalLength}`;
-      glowEl.style.strokeDashoffset = '0';
-      headEl.setAttribute('cx', '1060');
-      setScrollRatio(1);
+      if (railFillRef.current) railFillRef.current.style.transform = 'scaleY(1)';
+      if (mobileBarRef.current) mobileBarRef.current.style.transform = 'scaleX(1)';
       return;
     }
 
-    pathEl.style.strokeDasharray = `${totalLength}`;
-    pathEl.style.strokeDashoffset = `${totalLength}`;
-    glowEl.style.strokeDasharray = `${totalLength}`;
-    glowEl.style.strokeDashoffset = `${totalLength}`;
+    let rafId = 0;
 
-    const ctx = gsap.context(() => {
-      const triggerObj = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 76%',
-        end: 'bottom 78%',
-        scrub: 0.65,
-        onUpdate: (self) => {
-          const p = Math.max(0, Math.min(1, self.progress));
-          const offset = totalLength * (1 - p);
-          pathEl.style.strokeDashoffset = `${offset}`;
-          glowEl.style.strokeDashoffset = `${offset}`;
+    const update = () => {
+      rafId = 0;
+      const rect = track.getBoundingClientRect();
+      const progress = computeSectionScrollProgress(rect.top, rect.height, window.innerHeight);
 
-          const point = pathEl.getPointAtLength(totalLength * p);
-          headEl.setAttribute('cx', String(point.x));
-          headEl.setAttribute('cy', String(point.y));
-          headEl.style.opacity = p > 0.02 ? '1' : '0';
+      track.style.setProperty('--sc-p', progress.toFixed(4));
+      if (railFillRef.current) {
+        railFillRef.current.style.transform = `scaleY(${Math.max(0.06, progress).toFixed(4)})`;
+      }
+      if (mobileBarRef.current) {
+        mobileBarRef.current.style.transform = `scaleX(${Math.max(0.08, progress).toFixed(4)})`;
+      }
 
-          setScrollRatio(p);
-        },
-      });
+      const nextChapter = computeActiveChapter(progress, METHOD_STEPS.length);
+      setActiveIndex((prev) => (prev === nextChapter ? prev : nextChapter));
+    };
 
-      return () => {
-        triggerObj.kill();
-      };
-    }, section);
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
 
     return () => {
-      ctx.revert();
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
   }, [reducedMotion]);
 
-  const activeStepIndex = reducedMotion
-    ? 3
-    : scrollRatio >= 0.96
-      ? 3
-      : scrollRatio >= 0.64
-        ? 2
-        : scrollRatio >= 0.31
-          ? 1
-          : 0;
+  const activeStep = METHOD_STEPS[activeIndex] ?? METHOD_STEPS[0];
+  const ActiveIcon = METHOD_ICONS[activeStep.key];
 
   return (
     <section
       id="methode"
-      ref={sectionRef}
-      className="relative scroll-mt-20 py-24 sm:py-32 px-4 sm:px-8 border-t border-white/[0.06]"
+      className="relative scroll-mt-24 bg-ground"
+      aria-labelledby="methode-heading"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-16">
-          <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-medium text-cyanlaser tracking-wide mb-3">
-              Comment je travaille
-            </p>
-            <h2 className="text-balance text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-offwhite leading-[1.08]">
-              Quatre étapes claires, du diagnostic à la reprise en main.
-            </h2>
-            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mt-5">
-              Un cadre simple et sans zone grise : vous savez à chaque moment ce qui est en cours, ce qui est sécurisé et comment garder le contrôle.
-            </p>
-          </div>
+      {/* Desktop engineered peak: true pinned split stage driven by --sc-p */}
+      <div
+        ref={trackRef}
+        className="hidden lg:block relative min-h-[260vh]"
+        style={{ '--sc-p': 0 } as React.CSSProperties}
+      >
+        <div className="sticky top-0 h-screen flex items-center px-8">
+          <div className="max-w-6xl mx-auto w-full grid grid-cols-12 gap-12 items-center">
+            {/* Left pinned editorial anchor */}
+            <div className="col-span-5 pr-4">
+              <p className="text-xs font-medium tracking-[0.08em] uppercase text-accent mb-5">
+                Comment je travaille
+              </p>
+              <h2
+                id="methode-heading"
+                className="font-display text-5xl xl:text-[3.4rem] font-semibold tracking-[-0.03em] leading-[1.06] text-ink text-balance"
+              >
+                Quatre temps, sans <em className="italic font-normal text-accent">zone grise</em>.
+              </h2>
+              <p className="sc-body text-base text-ink-muted mt-6">
+                Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
+              </p>
 
-          <div className="border-t lg:border-t-0 lg:border-l border-white/10 pt-5 lg:pt-0 lg:pl-8 shrink-0">
-            <div
-              data-testid="method-progress"
-              className="font-mono text-2xl sm:text-3xl font-semibold text-cyanlaser tabular-nums"
-            >
-              {activeStepIndex + 1}/4
-            </div>
-            <div className="text-xs text-zinc-400 mt-1">Étapes parcourues</div>
-          </div>
-        </div>
-
-        <div className="relative">
-          {/* Tracé lumineux synchronisé au défilement */}
-          <div className="hidden lg:block mb-7 px-2" aria-hidden="true">
-            <svg className="w-full h-10 overflow-visible" viewBox="0 0 1200 40" fill="none">
-              <defs>
-                <filter id="beamBlur" x="-10%" y="-80%" width="120%" height="260%">
-                  <feGaussianBlur stdDeviation="4" />
-                </filter>
-              </defs>
-              <path
-                d="M 140 20 L 1060 20"
-                stroke="rgba(255, 255, 255, 0.1)"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <path
-                ref={traceGlowRef}
-                d="M 140 20 L 1060 20"
-                stroke="#00F0FF"
-                strokeWidth="6"
-                strokeLinecap="round"
-                opacity="0.35"
-                filter="url(#beamBlur)"
-              />
-              <path
-                ref={tracePathRef}
-                d="M 140 20 L 1060 20"
-                stroke="#00F0FF"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              {[140, 446, 753, 1060].map((cx, i) => {
-                const isLit = reducedMotion || i <= activeStepIndex;
-                return (
-                  <circle
-                    key={cx}
-                    cx={cx}
-                    cy="20"
-                    r={isLit ? 6 : 4}
-                    fill={isLit ? '#050507' : '#131318'}
-                    stroke={isLit ? '#00F0FF' : 'rgba(255,255,255,0.28)'}
-                    strokeWidth="2"
-                  />
-                );
-              })}
-              <circle
-                ref={headDotRef}
-                cx="140"
-                cy="20"
-                r="4.5"
-                fill="#FFFFFF"
-                style={{ opacity: reducedMotion ? 1 : 0 }}
-              />
-            </svg>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {METHOD_STEPS.map((step, idx) => {
-              const Icon = METHOD_ICONS[step.key];
-              const isHighlighted = reducedMotion || idx <= activeStepIndex;
-              return (
-                <article
-                  key={step.key}
-                  data-step-active={isHighlighted ? 'true' : 'false'}
-                  className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[250px] transition-colors duration-300 ${
-                    isHighlighted
-                      ? 'bg-[#101016] border border-cyanlaser/35'
-                      : 'bg-[#0C0C10] border border-white/[0.08]'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span
-                        className={`font-mono text-xs tabular-nums transition-colors duration-300 ${
-                          isHighlighted ? 'text-cyanlaser' : 'text-zinc-500'
-                        }`}
-                      >
-                        Étape {step.index}
-                      </span>
-                      <Icon
-                        className={`w-5 h-5 transition-colors duration-300 ${
-                          isHighlighted ? 'text-cyanlaser' : 'text-zinc-500'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <h3 className="text-xl font-semibold tracking-tight text-offwhite mb-2.5">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-zinc-300 leading-relaxed">{step.summary}</p>
-                  </div>
-
-                  <div className="mt-7 pt-4 border-t border-white/[0.08]">
-                    <span
-                      className={`text-xs font-medium ${
-                        isHighlighted ? 'text-cyanlaser' : 'text-zinc-300'
+              {/* Chapter index rail (clickable jump buttons) */}
+              <div className="mt-10 flex flex-col gap-3">
+                {METHOD_STEPS.map((step, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={step.key}
+                      type="button"
+                      onClick={() => {
+                        setActiveIndex(idx);
+                        const track = trackRef.current;
+                        if (!track) return;
+                        const rect = track.getBoundingClientRect();
+                        const absTop = window.scrollY + rect.top;
+                        const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
+                        const targetRatio = (idx + 0.15) / METHOD_STEPS.length;
+                        window.scrollTo({
+                          top: absTop + scrollable * targetRatio,
+                          behavior: 'smooth',
+                        });
+                      }}
+                      className={`text-left flex items-baseline gap-4 py-1 transition-colors duration-200 cursor-pointer ${
+                        isActive ? 'text-ink' : 'text-ink-muted/65 hover:text-ink-muted'
                       }`}
                     >
-                      {step.deliverable}
+                      <span
+                        className={`font-display italic text-sm w-6 shrink-0 ${
+                          isActive ? 'text-accent' : 'text-ink-muted/50'
+                        }`}
+                      >
+                        {step.index}
+                      </span>
+                      <span className="text-sm font-medium tracking-wide">
+                        {step.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Signature Move: Vertical optical scroll-rail */}
+            <div className="col-span-1 flex justify-center h-[380px]">
+              <div
+                aria-hidden="true"
+                className="relative w-px h-full bg-ink/12 rounded-full overflow-hidden"
+              >
+                <div
+                  ref={railFillRef}
+                  data-testid="method-scroll-rail"
+                  className="absolute inset-x-0 top-0 bottom-0 bg-accent origin-top will-change-transform"
+                  style={{ transform: 'scaleY(0.08)' }}
+                />
+              </div>
+            </div>
+
+            {/* Right stage: active chapter locks in monumental Fraunces focus */}
+            <div className="col-span-6">
+              <div
+                key={activeStep.key}
+                data-testid="method-active-stage"
+                className="sc-phrase-in py-6"
+              >
+                <div className="flex items-center gap-3 text-accent mb-6">
+                  <ActiveIcon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span className="font-display italic text-xl">
+                    Temps {activeStep.index}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-4xl xl:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
+                  {activeStep.title}
+                </h3>
+
+                <p className="font-display italic text-xl xl:text-2xl text-ink/90 mt-4 leading-snug">
+                  {activeStep.headline}
+                </p>
+
+                <p className="sc-body text-base xl:text-lg text-ink-muted mt-6">
+                  {activeStep.summary}
+                </p>
+
+                <div className="mt-8 pt-6 border-t border-ink/12 flex items-center justify-between gap-4">
+                  <span className="text-xs uppercase tracking-[0.08em] text-ink-muted">
+                    Résultat concret
+                  </span>
+                  <span className="text-sm font-semibold text-accent">
+                    {activeStep.deliverable}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile & Tablet separately art-directed editorial sequence */}
+      <div className="lg:hidden py-20 sm:py-24 px-4 sm:px-8">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-xs font-medium tracking-[0.08em] uppercase text-accent mb-4">
+            Comment je travaille
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.08] text-ink">
+            Quatre temps, sans <em className="italic font-normal text-accent">zone grise</em>.
+          </h2>
+          <p className="sc-body text-base text-ink-muted mt-4 mb-8">
+            Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
+          </p>
+
+          {/* Compact horizontal progress hairline */}
+          <div
+            aria-hidden="true"
+            className="w-full h-px bg-ink/12 overflow-hidden mb-10"
+          >
+            <div
+              ref={mobileBarRef}
+              className="h-full w-full bg-accent origin-left will-change-transform"
+              style={{ transform: 'scaleX(0.25)' }}
+            />
+          </div>
+
+          <div className="divide-y divide-ink/12 border-t border-b border-ink/12">
+            {METHOD_STEPS.map((step) => {
+              const Icon = METHOD_ICONS[step.key];
+              return (
+                <article key={step.key} data-sc-reveal className="py-8">
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <span className="font-display italic text-base text-accent">
+                      Temps {step.index}
                     </span>
+                    <Icon className="w-4 h-4 text-accent/80 shrink-0" aria-hidden="true" />
                   </div>
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="font-display italic text-base text-ink/90 mt-2">
+                    {step.headline}
+                  </p>
+                  <p className="text-sm text-ink-muted leading-relaxed mt-3">
+                    {step.summary}
+                  </p>
+                  <p className="text-xs font-semibold text-accent mt-4">
+                    {step.deliverable}
+                  </p>
                 </article>
               );
             })}
