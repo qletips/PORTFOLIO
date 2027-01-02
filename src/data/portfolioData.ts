@@ -11,7 +11,7 @@ export interface N8nProofCase {
 }
 
 export interface LiveShowcase {
-  id: 'terroir' | 'status';
+  id: 'terroir' | 'status' | 'dashboard';
   kicker: string;
   title: string;
   statusLabel: string;
@@ -207,6 +207,19 @@ export const LIVE_SHOWCASES: LiveShowcase[] = [
     fullDescription:
       'Application web déployée sur Cloudflare Workers dédiée à l’apprentissage progressif de l’anglais de la statistique et de la planification. Ouvrez l’aperçu complet ou visitez le site en direct.',
     liveUrl: 'https://status.benbalona0.workers.dev/',
+    ctaLabel: 'Voir le site',
+    previewHint: 'Déployé sur Cloudflare Workers',
+  },
+  {
+    id: 'dashboard',
+    kicker: 'Tableau de bord commerce · Cloudflare Workers',
+    title: 'Boutique Étoile : Tableau de bord e-commerce',
+    statusLabel: 'En ligne',
+    previewSummary:
+      'Suivi des ventes, priorités du jour, canaux de vente, catégories de produits et relances WhatsApp.',
+    fullDescription:
+      'Tableau de bord déployé sur Cloudflare Workers pour piloter les revenus par période, suivre les canaux de vente et les produits, gérer les priorités quotidiennes et les relances WhatsApp. Ouvrez l’aperçu complet ou visitez le site en direct.',
+    liveUrl: 'https://dasboard.qletips.workers.dev/',
     ctaLabel: 'Voir le site',
     previewHint: 'Déployé sur Cloudflare Workers',
   },

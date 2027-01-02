@@ -113,11 +113,11 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
   return (
     <article
       data-testid={`showcase-card-${project.id}`}
-      className="sc-plate rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full"
+      className="sc-plate rounded-2xl p-6 flex flex-col justify-between h-full"
     >
       <div>
-        <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-ink/10">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-ink/10">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Globe className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
             <span className="text-xs text-ink-muted truncate">{hostLabel}</span>
           </div>
@@ -129,19 +129,19 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
         <p className="text-xs font-medium text-accent-soft mb-2">
           {project.kicker}
         </p>
-        <h3 className="font-display text-balance text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink leading-[1.15]">
+        <h3 className="font-display text-balance text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink leading-[1.18]">
           {project.title}
         </h3>
-        <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
+        <p className="text-sm text-ink-muted mt-3 leading-relaxed">
           {project.previewSummary}
         </p>
       </div>
 
-      <div className="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-center gap-3">
+      <div className="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-center gap-2.5">
         <button
           type="button"
           onClick={() => onPreview(project)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-ink/[0.16] text-ink font-semibold text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-ink/[0.16] text-ink font-semibold text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
         >
           <Eye className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
           <span>Aperçu complet</span>
@@ -151,7 +151,7 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap"
         >
           <span>{project.ctaLabel}</span>
           <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -266,7 +266,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
             <p className="text-sm font-medium text-ink-muted mb-6">
               Sites web en ligne
             </p>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
               {LIVE_SHOWCASES.map((project) => (
                 <LiveShowcaseCard
                   key={project.id}
