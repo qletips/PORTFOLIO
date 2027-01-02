@@ -10,7 +10,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ onOpenProjects
   return (
     <section
       id="parcours"
-      className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 border-t border-ink/[0.08] bg-[#141C26]"
+      className="relative scroll-mt-24 py-20 sm:py-28 px-4 sm:px-8 border-t border-ink/[0.08] bg-[#141C26]"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-5">
@@ -50,7 +50,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ onOpenProjects
               <button
                 type="button"
                 onClick={onOpenProjects}
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ink border-b border-accent-soft/60 hover:text-accent-soft hover:border-accent-soft pb-1 transition-colors cursor-pointer"
+                className="mt-7 inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-ink border-b border-accent-soft/60 hover:text-accent-soft hover:border-accent-soft pb-1 transition-colors cursor-pointer"
               >
                 <span>Découvrir les réalisations</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

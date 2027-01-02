@@ -5,10 +5,10 @@ export const ToolsSection: React.FC = () => {
   return (
     <section
       id="outils"
-      className="relative scroll-mt-24 py-24 sm:py-32 px-4 sm:px-8 bg-ground"
+      className="relative scroll-mt-24 py-20 sm:py-28 px-4 sm:px-8 bg-ground"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="max-w-2xl mb-14 sm:mb-16">
+        <div className="max-w-2xl mb-12 sm:mb-14">
           <p className="text-sm font-medium text-accent-soft mb-4">
             Outils maîtrisés
           </p>
@@ -16,7 +16,7 @@ export const ToolsSection: React.FC = () => {
             Des outils choisis pour leur fiabilité au quotidien.
           </h2>
           <p className="sc-body text-base sm:text-lg text-ink-muted mt-5">
-            Pas d’empilement technique : uniquement des briques éprouvées, regroupées par rôle pour rester compréhensibles et durables.
+            Uniquement des briques éprouvées, regroupées par rôle.
           </p>
         </div>
 

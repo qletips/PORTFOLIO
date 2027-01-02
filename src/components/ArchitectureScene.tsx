@@ -16,6 +16,7 @@ export const ArchitectureScene: React.FC = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const railFillRef = useRef<HTMLDivElement | null>(null);
   const mobileBarRef = useRef<HTMLDivElement | null>(null);
+  const manualTargetRef = useRef<{ idx: number; until: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -44,6 +45,14 @@ export const ArchitectureScene: React.FC = () => {
       }
 
       const nextChapter = computeActiveChapter(progress, METHOD_STEPS.length);
+      const lock = manualTargetRef.current;
+      if (lock) {
+        if (nextChapter === lock.idx || Date.now() >= lock.until) {
+          manualTargetRef.current = null;
+        } else {
+          return;
+        }
+      }
       setActiveIndex((prev) => (prev === nextChapter ? prev : nextChapter));
     };
 
@@ -89,37 +98,41 @@ export const ArchitectureScene: React.FC = () => {
               >
                 Quatre temps, sans zone grise.
               </h2>
-              <p className="sc-body text-base text-ink-muted mt-6">
-                Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
+              <p className="sc-body text-base text-ink-muted mt-5">
+                Du diagnostic à la passation, vous gardez une vue claire sur chaque étape.
               </p>
 
-              <div className="mt-10 flex flex-col gap-3">
+              <div className="mt-8 flex flex-col gap-1.5" role="group" aria-label="Étapes de la méthode">
                 {METHOD_STEPS.map((step, idx) => {
                   const isActive = idx === activeIndex;
                   return (
                     <button
                       key={step.key}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => {
+                        manualTargetRef.current = { idx, until: Date.now() + 900 };
                         setActiveIndex(idx);
                         const track = trackRef.current;
                         if (!track) return;
                         const rect = track.getBoundingClientRect();
                         const absTop = window.scrollY + rect.top;
                         const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
-                        const targetRatio = (idx + 0.15) / METHOD_STEPS.length;
+                        const targetRatio = (idx + 0.18) / METHOD_STEPS.length;
                         window.scrollTo({
                           top: absTop + scrollable * targetRatio,
                           behavior: 'smooth',
                         });
                       }}
-                      className={`text-left flex items-baseline gap-4 py-1 transition-colors duration-150 cursor-pointer ${
-                        isActive ? 'text-ink' : 'text-ink-muted/70 hover:text-ink-muted'
+                      className={`text-left flex items-center gap-4 min-h-[44px] px-3 -ml-3 rounded-r-lg transition-colors duration-150 cursor-pointer border-l-2 ${
+                        isActive
+                          ? 'text-ink bg-ink/[0.04] border-accent-soft'
+                          : 'text-ink-muted/80 border-transparent hover:text-ink hover:bg-ink/[0.03]'
                       }`}
                     >
                       <span
                         className={`text-sm font-semibold tabular-nums w-6 shrink-0 ${
-                          isActive ? 'text-accent-soft' : 'text-ink-muted/50'
+                          isActive ? 'text-accent-soft' : 'text-ink-muted/60'
                         }`}
                       >
                         {step.index}
@@ -197,7 +210,7 @@ export const ArchitectureScene: React.FC = () => {
             Quatre temps, sans zone grise.
           </h2>
           <p className="sc-body text-base text-ink-muted mt-4 mb-8">
-            Du diagnostic à la reprise en main, vous savez exactement ce qui est construit, sécurisé et sous votre contrôle.
+            Du diagnostic à la passation, vous gardez une vue claire sur chaque étape.
           </p>
 
           <div

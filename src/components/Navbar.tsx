@@ -19,7 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isLight = activeTab === 'home' && onLightBand;
 
   const linkClass = (isActive: boolean) =>
-    `whitespace-nowrap shrink-0 transition-colors duration-200 py-1 border-b cursor-pointer ${
+    `whitespace-nowrap shrink-0 transition-colors duration-200 py-2 border-b cursor-pointer ${
       isLight
         ? isActive
           ? 'text-ink-dark border-accent-dark'
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => onSelectTab(activeTab === 'projects' ? 'home' : 'projects')}
             aria-current={activeTab === 'projects' ? 'page' : undefined}
-            className={`md:hidden inline-flex items-center justify-center px-3 py-2 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+            className={`md:hidden inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
               isLight
                 ? 'border-ink-dark/20 text-ink-dark hover:border-accent-dark'
                 : 'border-ink/15 text-ink hover:border-accent-soft/60'
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <a
             href="#contact"
-            className={`inline-flex items-center justify-center px-3.5 sm:px-4 py-2 rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors duration-200 ${
+            className={`inline-flex items-center justify-center min-h-[40px] px-3.5 sm:px-4 py-2 rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors duration-200 ${
               isLight
                 ? 'bg-ink-dark text-band hover:bg-accent-dark hover:text-ink'
                 : 'bg-ink text-ground hover:bg-accent hover:text-ink'

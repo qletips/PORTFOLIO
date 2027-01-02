@@ -91,7 +91,7 @@ const N8nProofCard: React.FC<ProofCardProps> = ({ proof, featured = false, onExp
           <button
             type="button"
             onClick={() => onExpand(proof)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-accent text-ink text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-accent text-ink text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Aperçu complet</span>
@@ -137,21 +137,21 @@ const LiveShowcaseCard: React.FC<ShowcaseCardProps> = ({ project, onPreview }) =
         </p>
       </div>
 
-      <div className="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-center gap-2.5">
+      <div className="mt-7 pt-5 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center gap-2.5">
         <button
           type="button"
           onClick={() => onPreview(project)}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-ink/[0.16] text-ink font-semibold text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-ink/[0.08] hover:bg-ink/[0.16] text-ink font-semibold text-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
         >
           <Eye className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
-          <span>Aperçu complet</span>
+          <span>Aperçu</span>
         </button>
 
         <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap"
         >
           <span>{project.ctaLabel}</span>
           <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -192,7 +192,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink-muted hover:text-accent-soft transition-colors mb-8 cursor-pointer"
+          className="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-ink-muted hover:text-accent-soft transition-colors mb-6 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Retour à l’accueil</span>
@@ -208,14 +208,14 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
             </h1>
           </div>
           <p className="text-sm sm:text-base text-ink-muted max-w-sm leading-relaxed">
-            Aperçu rapide de la première partie sur chaque carte. Cliquez sur « Aperçu complet » pour afficher la version intégrale.
+            Cliquez sur une carte pour ouvrir la vue complète.
           </p>
         </div>
 
         <div
           role="group"
           aria-label="Filtrer les projets"
-          className="flex flex-wrap items-center gap-6 mb-12 border-b border-ink/12"
+          className="flex flex-wrap items-center gap-7 mb-12 border-b border-ink/12"
         >
           {filterOptions.map((opt) => {
             const isActive = projectFilter === opt.id;
@@ -225,7 +225,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setProjectFilter(opt.id)}
-                className={`relative inline-flex items-baseline gap-2 pb-3.5 text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap border-b-2 -mb-px ${
+                className={`relative inline-flex items-baseline gap-2 min-h-[44px] pt-2 pb-3 text-sm font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap border-b-2 -mb-px ${
                   isActive
                     ? 'text-ink border-accent-soft'
                     : 'text-ink-muted border-transparent hover:text-ink'
@@ -297,7 +297,7 @@ export const CaseStudiesScene: React.FC<CaseStudiesSceneProps> = ({ onBackHome }
             href={similarProjectHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-lg bg-accent text-ink font-semibold text-sm hover:brightness-110 transition-all duration-150 whitespace-nowrap shrink-0"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Écrire sur WhatsApp</span>

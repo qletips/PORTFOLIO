@@ -60,7 +60,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Fermer l’aperçu du site"
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ink/10 hover:bg-ink/20 flex items-center justify-center text-ink transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-ink/10 hover:bg-ink/20 flex items-center justify-center text-ink transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -79,39 +79,26 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
         </p>
 
         <div className="rounded-xl overflow-hidden border border-ink/15 bg-ground">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-surface border-b border-ink/10 text-xs">
+          <div className="flex items-center px-4 py-2.5 bg-surface border-b border-ink/10 text-xs">
             <span className="text-ink-muted truncate">{project.liveUrl}</span>
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-accent-soft hover:text-ink font-medium whitespace-nowrap"
-            >
-              <span>Ouvrir dans un nouvel onglet</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
           </div>
           <iframe
             src={project.liveUrl}
             title={`Aperçu complet : ${project.title}`}
-            className="w-full h-[58vh] min-h-[420px] bg-white"
+            className="w-full h-[56vh] min-h-[380px] bg-white"
             loading="lazy"
             referrerPolicy="no-referrer"
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           />
         </div>
 
-        <p className="text-xs text-ink-muted mt-3">
-          Si l’aperçu intégré est restreint par votre navigateur, utilisez le bouton « Ouvrir le site ».
-        </p>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-5 pt-5 border-t border-ink/10">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-5 pt-5 border-t border-ink/10">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-accent text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
             >
               <span>{project.ctaLabel}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -120,14 +107,14 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp ({WHATSAPP_DISPLAY})</span>
+              <span>WhatsApp · {WHATSAPP_DISPLAY}</span>
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Projet web : ${project.title}`)}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
               <span>Email</span>
@@ -137,7 +124,7 @@ export const ShowcasePreviewModal: React.FC<ShowcasePreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
           >
             Fermer
           </button>

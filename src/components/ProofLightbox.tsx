@@ -57,7 +57,7 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({ proof, onClose }) 
           type="button"
           onClick={onClose}
           aria-label="Fermer l’aperçu complet"
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ink/10 hover:bg-ink/20 flex items-center justify-center text-ink transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-ink/10 hover:bg-ink/20 flex items-center justify-center text-ink transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -94,19 +94,19 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({ proof, onClose }) 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-6 pt-5 border-t border-ink/10">
           <p className="text-xs text-ink-muted">{proof.flowSummary}</p>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-whatsapp text-ink text-sm font-semibold hover:brightness-110 transition-all whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp ({WHATSAPP_DISPLAY})</span>
+              <span>WhatsApp · {WHATSAPP_DISPLAY}</span>
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Projet similaire : ${proof.title}`)}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-lg bg-ink/10 hover:bg-ink/20 text-ink text-sm font-medium transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4 text-accent-soft shrink-0" aria-hidden="true" />
               <span>Email</span>
@@ -114,7 +114,7 @@ export const ProofLightbox: React.FC<ProofLightboxProps> = ({ proof, onClose }) 
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-ink/15 hover:border-ink/35 text-ink-muted hover:text-ink text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
               Fermer
             </button>

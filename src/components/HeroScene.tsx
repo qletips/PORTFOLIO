@@ -176,11 +176,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
             {HERO_INTRO.subtitle}
           </p>
 
-          <div className="mt-9 sm:mt-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div className="mt-9 sm:mt-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
             <MagneticButton
               onClick={onOpenProjects}
               strength={0.18}
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-accent text-ink font-semibold text-sm sm:text-base hover:brightness-110 transition-all duration-150 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 rounded-lg bg-accent text-ink font-semibold text-sm sm:text-base hover:brightness-110 transition-all duration-150 whitespace-nowrap cursor-pointer"
             >
               <span>Voir mes projets</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -188,7 +188,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onOpenProjects }) => {
 
             <a
               href="#contact"
-              className="inline-flex items-center justify-center sm:justify-start py-3 text-sm sm:text-base font-medium text-ink border-b border-ink/30 hover:border-accent-soft hover:text-accent-soft transition-colors duration-150 whitespace-nowrap self-center sm:self-auto"
+              className="inline-flex items-center justify-center sm:justify-start min-h-[44px] py-2 text-sm sm:text-base font-medium text-ink underline underline-offset-8 decoration-ink/30 hover:decoration-accent-soft hover:text-accent-soft transition-colors duration-150 whitespace-nowrap self-center sm:self-auto"
             >
               Discuter de mon besoin
             </a>
